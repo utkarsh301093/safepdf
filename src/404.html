@@ -6,22 +6,19 @@
     <title>Page not found | Safe PDF</title>
     <meta name="description" content="This page doesn’t exist." />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#ff6600" />
+    <meta name="theme-color" content="#1f1f33" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preload" href="/vendor/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/vendor/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <p id="offline-notice" class="offline-notice" role="status" hidden>
-      You’re offline. Safe PDF still works.
-    </p>
 
     <header class="navbar">
-      <a href="/" class="navbar-brand"><span class="brand-accent">Safe</span> PDF</a>
+      <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
       <nav aria-label="Tools">
         <ul class="navbar-links">
           <li><a href="/compress">Compress</a></li>
@@ -30,14 +27,14 @@
       </nav>
     </header>
 
-    <main id="main" class="hero">
+    <main id="main" class="not-found">
       <h1>Page not found</h1>
       <p>There’s nothing at this address.</p>
       <a href="/" class="btn btn-primary">Go to the PDF tools</a>
     </main>
 
     <footer class="footer">
-      <p>Safe PDF works entirely in your browser. Your files are never uploaded.</p>
+      <p>No uploads. No accounts. No tracking.</p>
     </footer>
   </body>
 </html>

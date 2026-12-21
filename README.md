@@ -1,6 +1,6 @@
 # Safe PDF
 
-Compress and merge PDFs in your browser. Your files are never uploaded. The site is made for [safepdf.dev](https://safepdf.dev).
+**Turn off your Wi-Fi. It still works.** Safe PDF compresses and merges PDFs in your browser, so your files are never uploaded. The site is made for [safepdf.dev](https://safepdf.dev).
 
 Most online PDF tools send your file to a server. Safe PDF doesn't have one: it's a static site, and your browser does the work.
 
@@ -65,7 +65,7 @@ tests/            Unit and browser tests
 
 The build copies `src/` to `dist/`, adds the libraries and fonts from `node_modules`, and lists the files to keep offline.
 
-[pdf-lib](https://github.com/Hopding/pdf-lib) edits PDFs and [PDF.js](https://github.com/mozilla/pdf.js) draws them. The fonts are Inter and Playfair Display. Their licences are included in the build.
+[pdf-lib](https://github.com/Hopding/pdf-lib) edits PDFs and [PDF.js](https://github.com/mozilla/pdf.js) draws them. The font is Outfit. Their licences are included in the build.
 
 ## Deploying
 

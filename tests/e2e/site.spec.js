@@ -24,16 +24,22 @@ test('unknown addresses show the 404 page', async ({ page }) => {
 
 test('works offline after one visit to the home page', async ({ page, context }) => {
   await page.goto('/');
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await expect
-    .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
-    .toBe(true);
+  await expect(page.locator('#wifi-status')).toHaveText('Ready. Turn off your Wi-Fi and try it.');
   await context.setOffline(true);
+  await expect(page.locator('#wifi-status')).toHaveText('You’re offline. It still works.');
 
-  await page.getByRole('link', { name: 'Compress', exact: true }).click();
-  await expect(page.locator('#offline-notice')).toBeVisible();
+  await page.locator('.tool-card', { hasText: 'Compress' }).click();
   await page.locator('#file-input').setInputFiles(await makeHeavyPdf('heavy.pdf'));
   await page.getByRole('radio', { name: /^Medium/ }).check();
   await page.getByRole('button', { name: 'Compress PDF' }).click();
   await expect(page.locator('#result-note')).toContainText('Pages are now images');
+});
+
+test('does not promise offline use before the site is saved', async ({ page, context }) => {
+  await context.route('**/sw.js', (route) => route.abort());
+  await page.goto('/');
+  await context.setOffline(true);
+  await expect(page.locator('#wifi-status')).toHaveText(
+    'You’re offline. Reconnect once so the tools can be saved.',
+  );
 });

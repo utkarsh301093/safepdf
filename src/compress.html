@@ -20,25 +20,22 @@
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Safe PDF: compress and merge PDFs in your browser" />
+    <meta property="og:image:alt" content="Turn off your Wi-Fi. It still works. Safe PDF" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ff6600" />
+    <meta name="theme-color" content="#1f1f33" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preload" href="/vendor/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/vendor/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/compress.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <p id="offline-notice" class="offline-notice" role="status" hidden>
-      You’re offline. Safe PDF still works.
-    </p>
 
     <header class="navbar">
-      <a href="/" class="navbar-brand"><span class="brand-accent">Safe</span> PDF</a>
+      <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
       <nav aria-label="Tools">
         <ul class="navbar-links">
           <li><a href="/compress" aria-current="page">Compress</a></li>
@@ -49,23 +46,8 @@
 
     <main id="main" class="tool-page">
       <div class="tool-header">
-        <p class="privacy-badge">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="11" width="18" height="11" rx="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
-          Your files never leave your device
-        </p>
         <h1>Compress PDF</h1>
-        <p>Make a PDF smaller without uploading it anywhere.</p>
+        <p id="wifi-status" class="status" role="status">Your files stay on this device</p>
       </div>
 
       <section id="upload-section" class="panel" aria-label="Choose a file">
@@ -76,8 +58,11 @@
             class="visually-hidden"
             accept="application/pdf,.pdf"
           />
-          <span class="drop-icon" aria-hidden="true">📦</span>
-          <span class="drop-title">Drop your PDF here or click to browse</span>
+          <svg class="icon drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v7M8.5 6 12 9.5 15.5 6M12 22v-7M8.5 18 12 14.5 15.5 18M4 12h16" />
+          </svg>
+          <span class="drop-title">Drop your PDF here</span>
+          <span class="btn btn-primary" aria-hidden="true">Choose a PDF</span>
           <span class="drop-hint">Up to 100 MB</span>
         </label>
       </section>
@@ -86,7 +71,11 @@
         <fieldset id="options-fields">
           <legend class="visually-hidden">Compression options</legend>
           <div class="file-card">
-            <span class="file-thumb" id="file-thumb" aria-hidden="true">📄</span>
+            <span class="file-thumb" id="file-thumb" aria-hidden="true"
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h8l5 5v13H6z" />
+                <path d="M14 3v5h5" /></svg
+            ></span>
             <div class="file-info">
               <p class="file-name" id="file-name"></p>
               <p class="file-size" id="file-size"></p>
@@ -155,7 +144,7 @@
     </main>
 
     <footer class="footer">
-      <p>Safe PDF works entirely in your browser. Your files are never uploaded.</p>
+      <p>No uploads. No accounts. No tracking.</p>
     </footer>
   </body>
 </html>

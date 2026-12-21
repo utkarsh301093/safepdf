@@ -22,13 +22,8 @@ const VENDOR_FILES = [
   [`${PDFJS}/standard_fonts`, 'pdfjs/standard_fonts'],
   [`${PDFJS}/iccs`, 'pdfjs/iccs'],
   [`${PDFJS}/wasm`, 'pdfjs/wasm'],
-  ['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'fonts/inter.woff2'],
-  ['@fontsource-variable/inter/LICENSE', 'fonts/inter-LICENSE.txt'],
-  [
-    '@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2',
-    'fonts/playfair-display-700.woff2',
-  ],
-  ['@fontsource/playfair-display/LICENSE', 'fonts/playfair-display-LICENSE.txt'],
+  ['@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2', 'fonts/outfit.woff2'],
+  ['@fontsource-variable/outfit/LICENSE', 'fonts/outfit-LICENSE.txt'],
 ];
 
 // PDF.js ships a JavaScript sandbox for scripted PDF forms. We never run those scripts.

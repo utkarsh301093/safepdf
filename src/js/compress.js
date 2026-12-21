@@ -17,7 +17,7 @@ const resultStats = document.getElementById('result-stats');
 const downloadButton = document.getElementById('download');
 const progress = createProgress();
 
-const defaultThumbnail = thumbnail.textContent;
+const defaultThumbnail = thumbnail.firstElementChild;
 
 let currentFile = null;
 let compressed = null;
@@ -33,7 +33,7 @@ async function selectFile(file) {
   currentFile = file;
   document.getElementById('file-name').textContent = file.name;
   document.getElementById('file-size').textContent = formatFileSize(file.size);
-  thumbnail.textContent = defaultThumbnail;
+  thumbnail.replaceChildren(defaultThumbnail);
   uploadSection.hidden = true;
   optionsForm.hidden = false;
   optionsForm.querySelector('input:checked').focus();
