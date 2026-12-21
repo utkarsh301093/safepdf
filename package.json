@@ -4,6 +4,7 @@
   "private": true,
   "description": "Compress and merge PDFs in your browser. Files are never uploaded.",
   "homepage": "https://safepdf.dev",
+  "repository": "github:utkarsh301093/safepdf",
   "license": "MIT",
   "type": "module",
   "engines": {

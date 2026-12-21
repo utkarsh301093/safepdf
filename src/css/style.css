@@ -176,6 +176,10 @@ h2 {
   text-wrap: balance;
 }
 
+.footer a {
+  color: inherit;
+}
+
 /* ===== Wi-Fi status ===== */
 .status {
   display: inline-flex;
