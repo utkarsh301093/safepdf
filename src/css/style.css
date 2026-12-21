@@ -794,7 +794,27 @@ h2 {
   }
 
   .tool-card {
-    padding: 20px;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .tool-card h2 {
+    font-size: 1.625rem;
+  }
+
+  .tool-card .icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tool-card .go {
+    width: 40px;
+    height: 40px;
+  }
+
+  .status {
+    padding: 10px 16px;
+    font-size: 1rem;
   }
 
   .panel {

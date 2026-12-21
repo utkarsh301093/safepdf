@@ -43,3 +43,13 @@ test('does not promise offline use before the site is saved', async ({ page, con
     'You’re offline. Reconnect once so the tools can be saved.',
   );
 });
+
+test('tool cards hold their contents on the smallest phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const card of await page.locator('.tool-card').all()) {
+    const overflow = await card.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(overflow).toBe(0);
+  }
+});
