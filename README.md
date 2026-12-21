@@ -74,3 +74,7 @@ See [docs/deploy.md](docs/deploy.md).
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
