@@ -306,6 +306,23 @@ h2 {
   justify-items: center;
 }
 
+/* The caption is the page's second message, so it is much larger than on the tool pages. */
+.proof .status {
+  gap: 12px;
+  padding: 16px 28px;
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.proof .status[data-state='ready'] {
+  background: var(--lime);
+}
+
+.proof .status[data-state='ready']::before {
+  background: var(--navy);
+}
+
 .picture {
   display: block;
   width: 100%;
@@ -925,6 +942,16 @@ h2 {
   .status {
     padding: 10px 16px;
     font-size: 1rem;
+  }
+
+  .proof .status {
+    padding: 14px 20px;
+    text-align: center;
+  }
+
+  /* Leaves room for the caption to fit on one line. */
+  .proof .status::before {
+    display: none;
   }
 
   .panel {
