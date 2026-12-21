@@ -1,0 +1,76 @@
+# Safe PDF
+
+Compress and merge PDFs in your browser. Your files are never uploaded. The site is made for [safepdf.dev](https://safepdf.dev).
+
+Most online PDF tools send your file to a server. Safe PDF doesn't have one: it's a static site, and your browser does the work.
+
+## Features
+
+- **Compress** a PDF of up to 100 MB. _Low_ rewrites the file and keeps its text. _Medium_ (100 dpi) and _High_ (72 dpi) also try turning each page into an image, and keep whichever version is smaller.
+- **Merge** any number of PDFs, in the order you choose.
+- **Works offline** after the first visit, and can be installed as an app.
+- No account, ads, cookies or analytics.
+
+## Privacy
+
+- PDFs are read, changed and saved in browser memory. No code sends them anywhere.
+- Fonts and libraries are served from the site itself, so no other company sees your visit.
+- A [Content Security Policy](src/_headers) tells the browser to block connections to any other site.
+- The browser tests fail if a page makes a request to another site.
+
+The web host still sees ordinary requests for pages, including IP addresses, as it does for any website.
+
+## Known limits
+
+- Password-protected PDFs aren't supported. Remove the protection first.
+- Pages that become images lose selectable text, links and form fields.
+- Merging copies pages only. Bookmarks are dropped, and fillable forms may stop working.
+- Either tool invalidates digital signatures.
+
+## Development
+
+You need Node.js 22.13 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+The site is then at http://localhost:4173. Saving a file rebuilds it; reload the page to see the change. The service worker keeps serving the version it cached, so tick "Bypass for network" (Chrome: DevTools → Application → Service workers) while developing.
+
+| Command          | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `npm run build`  | Creates the production site in `dist/`                    |
+| `npm run serve`  | Serves `dist/` with the same headers and URLs as the host |
+| `npm run lint`   | Checks code and formatting                                |
+| `npm run format` | Fixes formatting                                          |
+| `npm test`       | Runs unit and browser tests                               |
+
+The browser tests need Chromium once: `npx playwright install chromium`.
+
+## How it's organised
+
+It's plain HTML, CSS and JavaScript modules, with no framework or bundler.
+
+```text
+src/              The site
+  js/compress.js  Compress page
+  js/merge.js     Merge page
+  js/lib/         PDF work and shared page behaviour
+  sw.js           Offline support
+  _headers        Security headers
+scripts/          Build and local server
+tests/            Unit and browser tests
+```
+
+The build copies `src/` to `dist/`, adds the libraries and fonts from `node_modules`, and lists the files to keep offline.
+
+[pdf-lib](https://github.com/Hopding/pdf-lib) edits PDFs and [PDF.js](https://github.com/mozilla/pdf.js) draws them. The fonts are Inter and Playfair Display. Their licences are included in the build.
+
+## Deploying
+
+See [docs/deploy.md](docs/deploy.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
