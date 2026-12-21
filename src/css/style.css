@@ -236,28 +236,80 @@ h2 {
   font-size: clamp(2.625rem, 5.8vw, 4.75rem);
 }
 
-.hero h1 .hl {
-  display: block;
+/* One word shows at a time, in the same spot. Screen readers and reduced motion get .still-words. */
+.cycling-words {
+  display: grid;
 }
 
-.sparkle {
-  width: 0.38em;
-  height: 0.38em;
-  margin-left: 0.1em;
-  vertical-align: 0.6em;
-  fill: currentColor;
+.cycling-words span {
+  grid-area: 1 / 1;
+  animation: cycle-word 8s infinite both;
 }
 
-.lead {
-  margin: 20px 0 28px;
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-  font-weight: 300;
+.cycling-words span:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.cycling-words span:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.cycling-words span:nth-child(4) {
+  animation-delay: 6s;
+}
+
+@keyframes cycle-word {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  4%,
+  22% {
+    opacity: 1;
+    transform: none;
+  }
+
+  26%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+}
+
+.points {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 14px;
+}
+
+.points li::before {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.45em;
+  content: '';
+  background: var(--periwinkle);
+  border-radius: 50%;
+}
+
+.proof {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
 }
 
 .picture {
   display: block;
   width: 100%;
-  max-width: 440px;
+  max-width: 320px;
   margin: 0 auto;
 }
 
@@ -270,23 +322,19 @@ h2 {
   stroke-linejoin: round;
 }
 
-/* The picture ends with Wi-Fi off. On load, the signal first goes out arc by arc. */
+/* The loop: a PDF is being worked on, Wi-Fi goes off, and the work still finishes. */
 .arc {
   stroke: var(--lavender);
   stroke-width: 30;
-  animation: signal-off 0.4s both;
-}
-
-.arc-3 {
-  animation-delay: 0.7s;
+  animation: signal-off 7s infinite both;
 }
 
 .arc-2 {
-  animation-delay: 0.9s;
+  animation-delay: 0.2s;
 }
 
 .arc-1 {
-  animation-delay: 1.1s;
+  animation-delay: 0.4s;
 }
 
 .slash {
@@ -301,7 +349,24 @@ h2 {
 
 .slash,
 .slash-gap {
-  animation: appear 0.3s 1.4s both;
+  animation: slash-in 7s infinite both;
+}
+
+.bar {
+  fill: var(--card-hover);
+}
+
+.bar-fill {
+  fill: var(--lime);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: fill-bar 7s infinite both;
+}
+
+.done {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in 7s infinite both;
 }
 
 .sheet {
@@ -329,14 +394,65 @@ h2 {
 }
 
 @keyframes signal-off {
-  from {
+  0%,
+  18% {
+    stroke: var(--periwinkle);
+  }
+
+  22%,
+  94% {
+    stroke: var(--lavender);
+  }
+
+  100% {
     stroke: var(--periwinkle);
   }
 }
 
-@keyframes appear {
-  from {
+@keyframes slash-in {
+  0%,
+  28% {
     opacity: 0;
+  }
+
+  32%,
+  94% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fill-bar {
+  0%,
+  6% {
+    transform: scaleX(0);
+  }
+
+  60%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  65%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
   }
 }
 
@@ -780,7 +896,7 @@ h2 {
   }
 
   .picture {
-    max-width: 190px;
+    max-width: 180px;
   }
 
   .tools {
@@ -845,7 +961,22 @@ h2 {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .still-words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cycling-words {
+    display: none;
+  }
+
   * {
     transition: none !important;
     animation: none !important;

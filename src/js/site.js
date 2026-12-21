@@ -7,9 +7,7 @@ function updateStatus() {
   if (!status) return;
   if (navigator.onLine) {
     status.dataset.state = isSaved ? 'ready' : 'saving';
-    status.textContent = isSaved
-      ? 'Ready. Turn off your Wi-Fi and try it.'
-      : 'Your files stay on this device';
+    status.textContent = isSaved ? 'Works even with Wi-Fi off' : 'Your files stay on your device';
   } else {
     status.dataset.state = isSaved ? 'offline' : 'not-saved';
     status.textContent = isSaved

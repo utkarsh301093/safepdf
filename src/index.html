@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Safe PDF: compress and merge PDFs with your Wi-Fi off</title>
+    <title>Safe PDF: compress and merge PDFs without uploading them</title>
     <meta
       name="description"
-      content="Compress and merge PDFs right in your browser. Your files never leave your device, so it works with the internet off. Free, with no account."
+      content="Compress and merge PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
     />
     <link rel="canonical" href="https://safepdf.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
-    <meta property="og:title" content="Compress and merge PDFs with your Wi-Fi off" />
+    <meta property="og:title" content="The Safe PDF tool to compress and merge PDFs" />
     <meta
       property="og:description"
-      content="Compress and merge PDFs right in your browser. Your files never leave your device, so it works with the internet off. Free, with no account."
+      content="Compress and merge PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
     />
     <meta property="og:url" content="https://safepdf.dev/" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Safe PDF: compress and merge PDFs with your Wi-Fi off" />
+    <meta property="og:image:alt" content="The Safe PDF tool to compress and merge PDFs" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
@@ -47,37 +47,44 @@
       <section class="hero">
         <div>
           <h1>
-            Compress &amp; merge PDFs
-            <span class="hl"
-              >with your Wi-Fi off.<svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z" /></svg
-            ></span>
+            The Safe PDF tool to
+            <span class="still-words hl">compress and merge PDFs</span>
+            <span class="cycling-words hl" aria-hidden="true">
+              <span>Compress</span><span>Merge</span><span>Shrink</span><span>Combine</span>
+            </span>
           </h1>
-          <p class="lead">
-            Free tools that run in your browser. Your files never leave your device.
-          </p>
-          <p id="wifi-status" class="status" role="status">Your files stay on this device</p>
+          <ul class="points">
+            <li>Your files stay on your device</li>
+            <li>No uploads, no account, no tracking</li>
+          </ul>
         </div>
-        <svg class="picture" viewBox="0 0 440 400" aria-hidden="true">
-          <mask id="slash-gap">
-            <rect width="440" height="400" fill="#fff" />
-            <path class="slash-gap" d="M84 52l150 150" />
-          </mask>
-          <g mask="url(#slash-gap)">
-            <path class="arc arc-3" d="M50 150a240 240 0 0 1 340 0" />
-            <path class="arc arc-2" d="M103 203a165 165 0 0 1 234 0" />
-            <path class="arc arc-1" d="M156 256a90 90 0 0 1 128 0" />
-          </g>
-          <path class="slash" d="M84 52l150 150" />
-          <path
-            class="sheet"
-            d="M166 190h76l48 48v126a12 12 0 0 1-12 12H166a12 12 0 0 1-12-12V202a12 12 0 0 1 12-12z"
-          />
-          <path class="fold" d="M242 190v36a12 12 0 0 0 12 12h36z" />
-          <text class="label" x="222" y="318">PDF</text>
-          <circle class="badge" cx="290" cy="364" r="32" />
-          <path class="check" d="M276 365l10 10 19-21" />
-        </svg>
+        <div class="proof">
+          <svg class="picture" viewBox="0 0 440 400" aria-hidden="true">
+            <mask id="slash-gap">
+              <rect width="440" height="400" fill="#fff" />
+              <path class="slash-gap" d="M84 52l150 150" />
+            </mask>
+            <g mask="url(#slash-gap)">
+              <path class="arc arc-3" d="M50 150a240 240 0 0 1 340 0" />
+              <path class="arc arc-2" d="M103 203a165 165 0 0 1 234 0" />
+              <path class="arc arc-1" d="M156 256a90 90 0 0 1 128 0" />
+            </g>
+            <path class="slash" d="M84 52l150 150" />
+            <path
+              class="sheet"
+              d="M166 190h76l48 48v126a12 12 0 0 1-12 12H166a12 12 0 0 1-12-12V202a12 12 0 0 1 12-12z"
+            />
+            <path class="fold" d="M242 190v36a12 12 0 0 0 12 12h36z" />
+            <text class="label" x="222" y="294">PDF</text>
+            <rect class="bar" x="178" y="314" width="88" height="12" rx="6" />
+            <rect class="bar-fill" x="178" y="314" width="88" height="12" rx="6" />
+            <g class="done">
+              <circle class="badge" cx="290" cy="364" r="32" />
+              <path class="check" d="M276 365l10 10 19-21" />
+            </g>
+          </svg>
+          <p id="wifi-status" class="status" role="status">Your files stay on your device</p>
+        </div>
       </section>
 
       <section class="tools" aria-label="Tools">
@@ -103,9 +110,5 @@
         </a>
       </section>
     </main>
-
-    <footer class="footer">
-      <p>No uploads. No accounts. No tracking.</p>
-    </footer>
   </body>
 </html>
