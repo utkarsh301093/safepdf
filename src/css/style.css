@@ -679,9 +679,18 @@ h3 {
     padding: 8px;
   }
 
-  .file-name {
-    overflow-wrap: anywhere;
-    white-space: normal;
+  /* Puts the buttons on their own row, so the file name gets the full width. */
+  .file-list .file-card {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .file-list .file-info {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .file-actions {
+    margin-left: auto;
   }
 }
 
