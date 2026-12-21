@@ -1,13 +1,13 @@
 // Opening PDFs: pdf-lib to edit them, PDF.js to draw them.
 import { PDFDocument } from '/vendor/pdf-lib/pdf-lib.js';
 import * as pdfjs from '/vendor/pdfjs/pdf.js';
+import { PdfError } from './errors.js';
+
+export { PdfError };
 
 const THUMBNAIL_WIDTH = 96; // twice the displayed width, for sharp screens
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.js';
-
-/** An error whose message is written for the person using the page. */
-export class PdfError extends Error {}
 
 /** Opens a PDF for editing. `name` is used in error messages. */
 export async function openForEditing(bytes, name) {

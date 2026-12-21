@@ -1,7 +1,7 @@
 {
   "name": "Safe PDF",
   "short_name": "Safe PDF",
-  "description": "Compress and merge PDFs in your browser. Your files are never uploaded.",
+  "description": "Compress, merge, split and organize PDFs in your browser. Your files are never uploaded.",
   "id": "/",
   "start_url": "/",
   "display": "standalone",

@@ -16,7 +16,11 @@ export function isPdfFile({ name, type }) {
   return type === 'application/pdf' || (!type && /\.pdf$/i.test(name));
 }
 
-/** "report.pdf" → "report_compressed.pdf" */
-export function compressedFileName(name) {
-  return `${name.replace(/\.pdf$/i, '')}_compressed.pdf`;
+export function isImageFile({ name, type }) {
+  return type.startsWith('image/') || (!type && /\.(jpe?g|png|webp|gif|heic|avif)$/i.test(name));
+}
+
+/** "report.pdf", "compressed" → "report_compressed.pdf" */
+export function addSuffix(name, suffix) {
+  return `${name.replace(/\.pdf$/i, '')}_${suffix}.pdf`;
 }

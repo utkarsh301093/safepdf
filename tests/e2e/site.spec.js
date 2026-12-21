@@ -1,6 +1,6 @@
 import { expect, makeHeavyPdf, test } from './fixtures.js';
 
-for (const path of ['/', '/compress', '/merge']) {
+for (const path of ['/', '/compress', '/merge', '/split', '/organize', '/images']) {
   test(`${path} loads, links to its own address and fits the screen`, async ({ page }) => {
     const response = await page.goto(path);
     expect(response.status()).toBe(200);
@@ -57,7 +57,7 @@ test('tool cards hold their contents on the smallest phones', async ({ page }) =
 test('the headline reads as one sentence to screen readers', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
-    'The Safe PDF tool to compress and merge PDFs',
+    'The Safe PDF tool to compress, merge, split and organize PDFs',
   );
 });
 

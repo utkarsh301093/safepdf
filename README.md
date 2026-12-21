@@ -1,6 +1,6 @@
 # Safe PDF
 
-The Safe PDF tool to compress and merge PDFs. Your files stay on your device: no uploads, no account, no tracking. It even works with your Wi-Fi off. The site is made for [safepdf.dev](https://safepdf.dev).
+The Safe PDF tool to compress, merge, split and organize PDFs. Your files stay on your device: no uploads, no account, no tracking. It even works with your Wi-Fi off. The site is made for [safepdf.dev](https://safepdf.dev).
 
 Most online PDF tools send your file to a server. Safe PDF doesn't have one: it's a static site, and your browser does the work.
 
@@ -8,6 +8,9 @@ Most online PDF tools send your file to a server. Safe PDF doesn't have one: it'
 
 - **Compress** a PDF of up to 100 MB. _Low_ rewrites the file and keeps its text. _Medium_ (100 dpi) and _High_ (72 dpi) also try turning each page into an image, and keep whichever version is smaller.
 - **Merge** any number of PDFs, in the order you choose.
+- **Split** a PDF into parts, or take out the pages you need.
+- **Organize** pages: reorder, rotate or delete them.
+- **Images to PDF** puts each photo on its own A4 page, without hidden details such as location.
 - **Works offline** after the first visit, and can be installed as an app.
 - No account, ads, cookies or analytics.
 
@@ -24,8 +27,8 @@ The web host still sees ordinary requests for pages, including IP addresses, as 
 
 - Password-protected PDFs aren't supported. Remove the protection first.
 - Pages that become images lose selectable text, links and form fields.
-- Merging copies pages only. Bookmarks are dropped, and fillable forms may stop working.
-- Either tool invalidates digital signatures.
+- Merging, splitting and organizing copy pages only. Bookmarks are dropped, and fillable forms may stop working.
+- Every tool invalidates digital signatures.
 
 ## Development
 
@@ -54,8 +57,7 @@ It's plain HTML, CSS and JavaScript modules, with no framework or bundler.
 
 ```text
 src/              The site
-  js/compress.js  Compress page
-  js/merge.js     Merge page
+  *.html, js/*.js One page and script for each tool
   js/lib/         PDF work and shared page behaviour
   sw.js           Offline support
   _headers        Security headers

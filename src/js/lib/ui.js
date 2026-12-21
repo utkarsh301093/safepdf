@@ -1,4 +1,5 @@
 // Page behaviour shared by the tools.
+import { PdfError } from './errors.js';
 import { isPdfFile } from './files.js';
 
 const TOAST_DURATION_MS = 5000;
@@ -14,13 +15,18 @@ export function showError(message) {
   setTimeout(() => toast.remove(), TOAST_DURATION_MS);
 }
 
-/** Calls onFiles with the PDFs picked in the drop zone's file input or dropped on the zone. */
-export function setupDropZone(dropZone, fileInput, onFiles) {
+/** Calls onFiles with the files picked in the drop zone's file input or dropped on the zone. */
+export function setupDropZone(
+  dropZone,
+  fileInput,
+  onFiles,
+  { accepts = isPdfFile, rejection = 'Only PDF files can be added.' } = {},
+) {
   const accept = (fileList) => {
     const files = Array.from(fileList);
-    const pdfs = files.filter(isPdfFile);
-    if (pdfs.length < files.length) showError('Only PDF files can be added.');
-    if (pdfs.length > 0) onFiles(pdfs);
+    const accepted = files.filter(accepts);
+    if (accepted.length < files.length) showError(rejection);
+    if (accepted.length > 0) onFiles(accepted);
   };
 
   dropZone.addEventListener('dragover', () => dropZone.classList.add('drag-over'));
@@ -41,7 +47,7 @@ export function setupDropZone(dropZone, fileInput, onFiles) {
   }
 }
 
-/** Controls the progress bar that both tool pages contain. */
+/** Controls the progress bar that every tool page contains. */
 export function createProgress() {
   const container = document.getElementById('progress');
   const bar = document.getElementById('progress-bar');
@@ -58,6 +64,21 @@ export function createProgress() {
       container.hidden = true;
     },
   };
+}
+
+/** Runs a tool with its form locked, then hides the progress bar and explains any failure. */
+export async function runTask({ fields, progress, failure }, task) {
+  fields.disabled = true;
+  progress.update(0, 'Reading the files…');
+  try {
+    await task();
+  } catch (error) {
+    console.error(error);
+    showError(error instanceof PdfError ? error.message : failure);
+  } finally {
+    progress.hide();
+    fields.disabled = false;
+  }
 }
 
 /** Shows a result card and moves focus to its heading, so screen readers announce it. */

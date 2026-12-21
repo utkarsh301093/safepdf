@@ -1,5 +1,5 @@
 import { compressPdf } from './lib/compress-pdf.js';
-import { compressedFileName, formatFileSize } from './lib/files.js';
+import { addSuffix, formatFileSize } from './lib/files.js';
 import { PdfError, renderThumbnail } from './lib/pdf.js';
 import { createProgress, downloadPdf, setupDropZone, showError, showResult } from './lib/ui.js';
 
@@ -103,7 +103,7 @@ function renderResult(level) {
 }
 
 downloadButton.addEventListener('click', () => {
-  downloadPdf(compressed.bytes, compressedFileName(currentFile.name));
+  downloadPdf(compressed.bytes, addSuffix(currentFile.name, 'compressed'));
 });
 document.getElementById('remove-file').addEventListener('click', reset);
 document.getElementById('reset').addEventListener('click', reset);

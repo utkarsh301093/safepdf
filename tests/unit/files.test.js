@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compressedFileName, formatFileSize, isPdfFile } from '../../src/js/lib/files.js';
+import { addSuffix, formatFileSize, isImageFile, isPdfFile } from '../../src/js/lib/files.js';
 
 test('formatFileSize picks a readable unit', () => {
   assert.equal(formatFileSize(0), '0 B');
@@ -17,7 +17,13 @@ test('isPdfFile accepts PDFs by type, or by extension when the type is unknown',
   assert.ok(!isPdfFile({ name: 'photo.pdf', type: 'image/png' }));
 });
 
-test('compressedFileName adds a suffix before the extension', () => {
-  assert.equal(compressedFileName('Report.PDF'), 'Report_compressed.pdf');
-  assert.equal(compressedFileName('v1.2 notes'), 'v1.2 notes_compressed.pdf');
+test('addSuffix adds a suffix before the extension', () => {
+  assert.equal(addSuffix('Report.PDF', 'compressed'), 'Report_compressed.pdf');
+  assert.equal(addSuffix('v1.2 notes', 'compressed'), 'v1.2 notes_compressed.pdf');
+});
+
+test('isImageFile accepts images by type, or by extension when the type is unknown', () => {
+  assert.ok(isImageFile({ name: 'scan', type: 'image/png' }));
+  assert.ok(isImageFile({ name: 'IMG_1.HEIC', type: '' }));
+  assert.ok(!isImageFile({ name: 'report.pdf', type: 'application/pdf' }));
 });

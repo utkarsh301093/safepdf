@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reorder, rotate and delete PDF pages without uploading | Safe PDF</title>
+    <meta
+      name="description"
+      content="Reorder, rotate and delete PDF pages in your browser. Your file is never uploaded. Free, with no account."
+    />
+    <link rel="canonical" href="https://safepdf.dev/organize" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Safe PDF" />
+    <meta
+      property="og:title"
+      content="Reorder, rotate and delete PDF pages without uploading | Safe PDF"
+    />
+    <meta
+      property="og:description"
+      content="Reorder, rotate and delete PDF pages in your browser. Your file is never uploaded. Free, with no account."
+    />
+    <meta property="og:url" content="https://safepdf.dev/organize" />
+    <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Safe PDF tool to compress, merge, split and organize PDFs"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/vendor/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/organize.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+      <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
+      <nav aria-label="Tools">
+        <ul class="navbar-links">
+          <li><a href="/compress">Compress</a></li>
+          <li><a href="/merge">Merge</a></li>
+          <li><a href="/split">Split</a></li>
+          <li><a href="/organize" aria-current="page">Organize</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li class="navbar-all"><a href="/#tools">All tools</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="tool-page">
+      <div class="tool-header">
+        <h1>Organize PDF</h1>
+        <p id="wifi-status" class="status" role="status">Your files stay on your device</p>
+      </div>
+      <section id="upload-section" class="panel" aria-label="Choose a file">
+        <label id="drop-zone" class="drop-zone"
+          ><input
+            type="file"
+            id="file-input"
+            class="visually-hidden"
+            accept="application/pdf,.pdf"
+          />
+          <svg class="icon drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6" />
+          </svg>
+          <span class="drop-title">Drop your PDF here</span
+          ><span class="btn btn-primary" aria-hidden="true">Choose a PDF</span
+          ><span class="drop-hint">Reorder, rotate and delete pages</span></label
+        >
+      </section>
+      <section id="pages-section" class="panel" aria-labelledby="pages-title" hidden>
+        <h2 id="pages-title" class="file-heading"></h2>
+        <p class="hint">Use the buttons under each page, or drag pages with a mouse.</p>
+        <fieldset id="pages-fields">
+          <legend class="visually-hidden">Pages</legend>
+          <ol id="page-list" class="page-list"></ol>
+          <button type="button" class="btn btn-secondary btn-sm" id="remove-file">
+            Choose a different file
+          </button>
+          <button type="button" class="btn btn-primary btn-block" id="save">Save PDF</button>
+        </fieldset>
+      </section>
+      <div id="progress" class="progress" hidden>
+        <progress id="progress-bar" max="1" value="0" aria-labelledby="progress-text"></progress>
+        <p id="progress-text" role="status"></p>
+      </div>
+      <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Your PDF is ready</h2>
+        <p>Bookmarks aren’t kept, and fillable forms may stop working.</p>
+        <dl class="result-stats">
+          <div>
+            <dt>Pages</dt>
+            <dd id="total-pages"></dd>
+          </div>
+          <div>
+            <dt>Size</dt>
+            <dd id="new-size"></dd>
+          </div>
+        </dl>
+        <button type="button" class="btn btn-primary" id="download">Download PDF</button
+        ><button type="button" class="btn btn-secondary btn-sm" id="reset">Organize another</button>
+      </section>
+    </main>
+    <template id="page-template"
+      ><li class="page-card" draggable="true">
+        <span class="page-thumb" aria-hidden="true"></span>
+        <p class="page-label"></p>
+        <div class="page-actions">
+          <button type="button" class="btn-icon" data-action="up" title="Move earlier">←</button
+          ><button type="button" class="btn-icon" data-action="down" title="Move later">→</button
+          ><button type="button" class="btn-icon" data-action="rotate" title="Rotate">↻</button
+          ><button type="button" class="btn-icon" data-action="remove" title="Delete">✕</button>
+        </div>
+      </li></template
+    >
+    <footer class="footer">
+      <p>
+        No uploads. No accounts. No tracking.
+        <a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a>
+      </p>
+    </footer>
+  </body>
+</html>

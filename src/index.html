@@ -3,24 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Safe PDF: compress and merge PDFs without uploading them</title>
+    <title>Safe PDF: compress, merge and split PDFs without uploading them</title>
     <meta
       name="description"
-      content="Compress and merge PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
+      content="Compress, merge, split and organize PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
     />
     <link rel="canonical" href="https://safepdf.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
-    <meta property="og:title" content="The Safe PDF tool to compress and merge PDFs" />
+    <meta
+      property="og:title"
+      content="The Safe PDF tool to compress, merge, split and organize PDFs"
+    />
     <meta
       property="og:description"
-      content="Compress and merge PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
+      content="Compress, merge, split and organize PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
     />
     <meta property="og:url" content="https://safepdf.dev/" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Safe PDF tool to compress and merge PDFs" />
+    <meta
+      property="og:image:alt"
+      content="The Safe PDF tool to compress, merge, split and organize PDFs"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
@@ -39,6 +45,10 @@
         <ul class="navbar-links">
           <li><a href="/compress">Compress</a></li>
           <li><a href="/merge">Merge</a></li>
+          <li><a href="/split">Split</a></li>
+          <li><a href="/organize">Organize</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li class="navbar-all"><a href="/#tools">All tools</a></li>
         </ul>
       </nav>
     </header>
@@ -48,9 +58,10 @@
         <div>
           <h1>
             The Safe PDF tool to
-            <span class="still-words hl">compress and merge PDFs</span>
+            <span class="still-words hl">compress, merge, split and organize PDFs</span>
             <span class="cycling-words hl" aria-hidden="true">
-              <span>Compress</span><span>Merge</span><span>Shrink</span><span>Combine</span>
+              <span>Compress</span><span>Merge</span><span>Split</span><span>Reorder</span
+              ><span>Rotate</span>
             </span>
           </h1>
           <ul class="points">
@@ -87,27 +98,53 @@
         </div>
       </section>
 
-      <section class="tools" aria-label="Tools">
-        <a href="/compress" class="tool-card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <section id="tools" class="tools" aria-label="Tools">
+        <a href="/compress" class="tool-card"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2v7M8.5 6 12 9.5 15.5 6M12 22v-7M8.5 18 12 14.5 15.5 18M4 12h16" />
           </svg>
           <div>
             <h2>Compress</h2>
             <p>Make a PDF smaller</p>
           </div>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a href="/merge" class="tool-card">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <span class="go" aria-hidden="true">→</span></a
+        ><a href="/merge" class="tool-card"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 3v4a5 5 0 0 0 5 5h9M5 21v-4a5 5 0 0 1 5-5M15.5 8.5 19 12l-3.5 3.5" />
           </svg>
           <div>
             <h2>Merge</h2>
             <p>Join PDFs into one</p>
           </div>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
+          <span class="go" aria-hidden="true">→</span></a
+        ><a href="/split" class="tool-card"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v3M12 10.5v3M12 18v3M8 8l-4 4 4 4M4 12h5M16 8l4 4-4 4M20 12h-5" />
+          </svg>
+          <div>
+            <h2>Split</h2>
+            <p>Take pages out</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span></a
+        ><a href="/organize" class="tool-card"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6" />
+          </svg>
+          <div>
+            <h2>Organize</h2>
+            <p>Reorder, rotate, delete</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span></a
+        ><a href="/images" class="tool-card"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 8.5h.01" />
+          </svg>
+          <div>
+            <h2>Images</h2>
+            <p>Photos into one PDF</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span></a
+        >
       </section>
     </main>
   </body>

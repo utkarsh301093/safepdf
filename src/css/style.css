@@ -169,6 +169,10 @@ h2 {
   background: var(--lavender);
 }
 
+.navbar-all {
+  display: none;
+}
+
 .footer {
   padding: 24px;
   text-align: center;
@@ -247,7 +251,7 @@ h2 {
 
 .cycling-words span {
   grid-area: 1 / 1;
-  animation: cycle-word 8s infinite both;
+  animation: cycle-word 10s infinite both;
 }
 
 .cycling-words span:nth-child(2) {
@@ -262,19 +266,23 @@ h2 {
   animation-delay: 6s;
 }
 
+.cycling-words span:nth-child(5) {
+  animation-delay: 8s;
+}
+
 @keyframes cycle-word {
   0% {
     opacity: 0;
     transform: translateY(0.35em);
   }
 
-  4%,
-  22% {
+  3%,
+  18% {
     opacity: 1;
     transform: none;
   }
 
-  26%,
+  21%,
   100% {
     opacity: 0;
     transform: translateY(-0.35em);
@@ -479,11 +487,13 @@ h2 {
 
 .tools {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
 }
 
+/* Two wide cards, then three. */
 .tool-card {
+  grid-column: span 2;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -494,6 +504,10 @@ h2 {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   transition: background 0.2s;
+}
+
+.tool-card:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .tool-card:hover {
@@ -760,7 +774,90 @@ h2 {
   flex-shrink: 0;
 }
 
-/* ===== Compression level ===== */
+.page-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+.page-card {
+  padding: 12px 6px 6px;
+  text-align: center;
+  background: var(--lavender-soft);
+  border-radius: var(--radius-sm);
+}
+
+.page-card.dragging {
+  opacity: 0.4;
+}
+
+.page-card.drop-target {
+  box-shadow: 0 0 0 2px var(--periwinkle);
+}
+
+.page-thumb {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 8px;
+  transition: transform 0.2s;
+}
+
+.page-thumb canvas {
+  max-width: 140px;
+  max-height: 140px;
+  box-shadow: 0 1px 6px rgb(31 31 51 / 0.25);
+}
+
+.page-thumb[data-turn='90'] {
+  transform: rotate(90deg);
+}
+
+.page-thumb[data-turn='180'] {
+  transform: rotate(180deg);
+}
+
+.page-thumb[data-turn='270'] {
+  transform: rotate(270deg);
+}
+
+.page-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.file-heading {
+  overflow-wrap: anywhere;
+}
+
+/* ===== Options ===== */
+.field {
+  margin-top: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  color: inherit;
+  background: var(--white);
+  border: 2px solid var(--control-border);
+  border-radius: var(--radius-sm);
+}
+
+.field .hint {
+  margin-bottom: 0;
+}
+
 .options {
   display: grid;
   gap: 8px;
@@ -892,7 +989,40 @@ h2 {
 }
 
 /* ===== Small screens and preferences ===== */
+@media (max-width: 960px) {
+  .tool-card,
+  .tool-card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .tool-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Leaves room for the caption to fit on one line. */
+  .proof .status::before {
+    display: none;
+  }
+}
+
 @media (max-width: 700px) {
+  /* The links to every tool don't fit, so one link leads to the list on the home page. */
+  .navbar-links li:not(.navbar-all) {
+    display: none;
+  }
+
+  .navbar-all {
+    display: block;
+  }
+
+  .tools .tool-card {
+    grid-column: 1 / -1;
+  }
+
+  .page-list {
+    grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+  }
+
   .navbar {
     padding: 12px 16px;
   }
@@ -951,11 +1081,6 @@ h2 {
   .proof .status {
     padding: 14px 20px;
     text-align: center;
-  }
-
-  /* Leaves room for the caption to fit on one line. */
-  .proof .status::before {
-    display: none;
   }
 
   .panel {
