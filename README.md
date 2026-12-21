@@ -2,6 +2,8 @@
 
 The Safe PDF tool to compress, merge, split and organize PDFs. Your files stay on your device: no uploads, no account, no tracking. It even works with your Wi-Fi off. The site is made for [safepdf.dev](https://safepdf.dev).
 
+Uploading your most sensitive documents to a random website is scary. You don't know what they might do with them. That's why, Safe PDF.
+
 Most online PDF tools send your file to a server. Safe PDF doesn't have one: it's a static site, and your browser does the work.
 
 ## Features

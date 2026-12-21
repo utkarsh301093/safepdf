@@ -542,6 +542,219 @@ h2 {
   border-radius: 50%;
 }
 
+/* ===== Why I built this ===== */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  margin-top: 40px;
+  padding: 56px;
+  color: var(--white);
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+}
+
+.eyebrow {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--lime);
+  text-transform: uppercase;
+}
+
+.why-text {
+  margin: 20px 0;
+  font-size: clamp(1.375rem, 2.6vw, 2rem);
+  line-height: 1.25;
+}
+
+.why-answer {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--lime);
+}
+
+.why-picture {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.why-picture text {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.doc rect {
+  fill: var(--white);
+}
+
+.doc path {
+  stroke: var(--lavender);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.window {
+  fill: var(--card-hover);
+}
+
+.stranger circle {
+  fill: var(--control-border);
+}
+
+.why-picture .question {
+  font-size: 120px;
+  text-anchor: middle;
+  fill: var(--coral);
+}
+
+.why-picture .caption {
+  text-anchor: middle;
+  fill: var(--white);
+}
+
+.screen {
+  fill: var(--card);
+  stroke: var(--lime);
+  stroke-width: 6;
+}
+
+.base,
+.lock {
+  fill: var(--lime);
+}
+
+.shackle,
+.lock-tick {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock-tick {
+  stroke: var(--navy);
+  stroke-width: 6;
+}
+
+/* The loop: documents vanish into a stranger's website, then go to your own device instead.
+   With reduced motion, only the second half is shown, holding still. */
+.stranger {
+  opacity: 0;
+  animation: show-stranger 11s infinite;
+}
+
+.device {
+  animation: show-device 11s infinite;
+}
+
+.doc {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hand-over 11s infinite both;
+}
+
+.doc-1 {
+  --to-middle: 70px;
+}
+
+.doc-2 {
+  --to-middle: -10px;
+
+  animation-delay: 0.35s;
+}
+
+.doc-3 {
+  --to-middle: -90px;
+
+  animation-delay: 0.7s;
+}
+
+@keyframes show-stranger {
+  0%,
+  42% {
+    opacity: 1;
+  }
+
+  46%,
+  97% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes show-device {
+  0%,
+  44% {
+    opacity: 0;
+  }
+
+  48%,
+  95% {
+    opacity: 1;
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hand-over {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+
+  3%,
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  24% {
+    opacity: 0;
+    transform: translate(281px, var(--to-middle)) scale(0.3);
+  }
+
+  25%,
+  46% {
+    opacity: 0;
+    transform: none;
+  }
+
+  50%,
+  58% {
+    opacity: 1;
+    transform: none;
+  }
+
+  68% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 0;
+    transform: translate(281px, var(--to-middle)) scale(0.3);
+  }
+
+  73%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
 .not-found {
   display: flex;
   flex-direction: column;
@@ -1003,6 +1216,12 @@ h2 {
   .proof .status::before {
     display: none;
   }
+
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 40px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -1017,6 +1236,11 @@ h2 {
 
   .tools .tool-card {
     grid-column: 1 / -1;
+  }
+
+  .why {
+    margin-top: 12px;
+    padding: 28px 20px;
   }
 
   .page-list {
