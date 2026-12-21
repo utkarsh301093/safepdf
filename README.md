@@ -1,6 +1,6 @@
 # Safe PDF
 
-**Turn off your Wi-Fi. It still works.** Safe PDF compresses and merges PDFs in your browser, so your files are never uploaded. The site is made for [safepdf.dev](https://safepdf.dev).
+Compress and merge PDFs with your Wi-Fi off. Everything happens in your browser, so your files are never uploaded. The site is made for [safepdf.dev](https://safepdf.dev).
 
 Most online PDF tools send your file to a server. Safe PDF doesn't have one: it's a static site, and your browser does the work.
 

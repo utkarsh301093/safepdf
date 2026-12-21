@@ -8,25 +8,28 @@
 
 /* ===== Variables ===== */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   --navy: #1f1f33;
   --lime: #ccff00;
-  --lime-soft: #e0fe68;
   --coral: #f0777c;
-  --periwinkle: #807fff;
+  --periwinkle: #807fff; /* graphics only: too faint for text */
+  --periwinkle-text: #5a58e0;
+  --lavender: #cfcdfe;
+  --lavender-soft: #f0efff;
   --white: #ffffff;
-  --muted: #b9bad0;
-  --card: #312e4b;
-  --card-strong: #3e3d65;
+  --muted: #56555a;
   --control-border: #8789a4;
-  --glow-indigo: #3e3d65;
-  --glow-olive: #3e442a;
+
+  /* The home page's cards stay dark. */
+  --card: #312e4b;
+  --card-hover: #3e3d65;
+  --card-muted: #b9bad0;
 
   --radius-sm: 8px;
   --radius-lg: 24px;
   --radius-pill: 999px;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+  --shadow: 0 12px 32px rgb(31 31 51 / 0.14);
 }
 
 /* ===== Base ===== */
@@ -50,11 +53,11 @@ body {
   font-family: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.4;
-  color: var(--white);
+  color: var(--navy);
   background:
-    radial-gradient(60rem 42rem at 100% 0%, var(--glow-olive), transparent 70%) no-repeat,
-    radial-gradient(64rem 38rem at 10% 105%, var(--glow-indigo), transparent 70%) no-repeat,
-    var(--navy);
+    radial-gradient(56rem 40rem at 0% 0%, var(--lavender), transparent 70%) no-repeat,
+    radial-gradient(60rem 40rem at 100% 100%, #f6feb1, transparent 70%) no-repeat,
+    var(--white);
 }
 
 main {
@@ -68,7 +71,7 @@ main {
 }
 
 :focus-visible {
-  outline: 3px solid var(--lime);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
 }
 
@@ -85,7 +88,7 @@ h2 {
 }
 
 .hl {
-  color: var(--lime);
+  color: var(--periwinkle-text);
 }
 
 .icon {
@@ -114,8 +117,8 @@ h2 {
   left: 8px;
   z-index: 10;
   padding: 8px 16px;
-  color: var(--navy);
-  background: var(--lime);
+  color: var(--white);
+  background: var(--navy);
   border-radius: var(--radius-pill);
   transform: translateY(-200%);
 }
@@ -136,7 +139,7 @@ h2 {
 }
 
 .navbar a {
-  color: var(--white);
+  color: var(--navy);
   text-decoration: none;
 }
 
@@ -158,13 +161,12 @@ h2 {
   border-radius: var(--radius-pill);
 }
 
-.navbar-links a:hover,
-.navbar-links a[aria-current] {
-  color: var(--lime);
+.navbar-links a:hover {
+  background: var(--lavender-soft);
 }
 
 .navbar-links a[aria-current] {
-  background: var(--card);
+  background: var(--lavender);
 }
 
 .footer {
@@ -181,8 +183,9 @@ h2 {
   gap: 10px;
   padding: 10px 18px;
   text-align: left;
-  background: var(--card);
+  background: var(--white);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
 }
 
 .status::before {
@@ -195,12 +198,11 @@ h2 {
 }
 
 .status[data-state='ready']::before {
-  background: var(--lime);
+  background: #5fbf00;
 }
 
 .status[data-state='offline'] {
   font-weight: 600;
-  color: var(--navy);
   background: var(--lime);
 }
 
@@ -230,15 +232,8 @@ h2 {
   align-items: center;
 }
 
-.eyebrow {
-  margin-bottom: 16px;
-  font-size: 1.125rem;
-  color: var(--lime);
-  text-transform: uppercase;
-}
-
 .hero h1 {
-  font-size: clamp(2.75rem, 6.6vw, 5.5rem);
+  font-size: clamp(2.625rem, 5.8vw, 4.75rem);
 }
 
 .hero h1 .hl {
@@ -277,7 +272,7 @@ h2 {
 
 /* The picture ends with Wi-Fi off. On load, the signal first goes out arc by arc. */
 .arc {
-  stroke: #4d4e7e;
+  stroke: var(--lavender);
   stroke-width: 30;
   animation: signal-off 0.4s both;
 }
@@ -310,7 +305,7 @@ h2 {
 }
 
 .sheet {
-  fill: var(--white);
+  fill: var(--navy);
 }
 
 .fold {
@@ -321,7 +316,7 @@ h2 {
   font-size: 48px;
   font-weight: 600;
   text-anchor: middle;
-  fill: var(--navy);
+  fill: var(--white);
 }
 
 .badge {
@@ -365,7 +360,7 @@ h2 {
 }
 
 .tool-card:hover {
-  background: var(--card-strong);
+  background: var(--card-hover);
 }
 
 .tool-card .icon {
@@ -380,7 +375,7 @@ h2 {
 }
 
 .tool-card p {
-  color: var(--muted);
+  color: var(--card-muted);
 }
 
 .tool-card .go {
@@ -430,7 +425,7 @@ h2 {
 .panel {
   margin-bottom: 24px;
   padding: 24px;
-  background: var(--card);
+  background: var(--white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
@@ -462,19 +457,19 @@ h2 {
 
 .drop-zone:hover,
 .drop-zone.drag-over {
-  background: var(--card-strong);
-  border-color: var(--lime);
+  background: var(--lavender-soft);
+  border-color: var(--periwinkle);
 }
 
 .drop-zone:has(:focus-visible) {
-  outline: 3px solid var(--lime);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
 }
 
 .drop-icon {
   width: 56px;
   height: 56px;
-  color: var(--lime);
+  color: var(--periwinkle);
 }
 
 .drop-title {
@@ -505,22 +500,22 @@ h2 {
 }
 
 .btn-primary {
-  color: var(--navy);
-  background: var(--lime);
+  color: var(--white);
+  background: var(--navy);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--lime-soft);
+  background: var(--card-hover);
 }
 
 .btn-secondary {
-  color: var(--white);
+  color: var(--navy);
   background: none;
   border-color: var(--control-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--card-strong);
+  background: var(--lavender-soft);
 }
 
 .btn-sm {
@@ -543,7 +538,7 @@ h2 {
   width: 40px;
   height: 40px;
   font-size: 1.2rem;
-  color: var(--white);
+  color: var(--navy);
   cursor: pointer;
   background: none;
   border: none;
@@ -551,8 +546,7 @@ h2 {
 }
 
 .btn-icon:hover:not(:disabled) {
-  color: var(--navy);
-  background: var(--lime);
+  background: var(--lavender);
 }
 
 .btn-icon:disabled {
@@ -571,7 +565,7 @@ h2 {
   gap: 14px;
   margin-bottom: 8px;
   padding: 12px 16px;
-  background: var(--card-strong);
+  background: var(--lavender-soft);
   border-radius: var(--radius-sm);
 }
 
@@ -580,7 +574,7 @@ h2 {
 }
 
 .file-card.drop-target {
-  box-shadow: 0 0 0 2px var(--lime);
+  box-shadow: 0 0 0 2px var(--periwinkle);
 }
 
 .drag-handle {
@@ -648,7 +642,7 @@ h2 {
   padding: 14px 16px;
   color: var(--muted);
   cursor: pointer;
-  border: 2px solid var(--card-strong);
+  border: 2px solid var(--lavender);
   border-radius: var(--radius-sm);
 }
 
@@ -657,19 +651,19 @@ h2 {
 }
 
 .options label:has(:checked) {
-  background: var(--card-strong);
-  border-color: var(--lime);
+  background: var(--lavender-soft);
+  border-color: var(--periwinkle);
 }
 
 .options strong {
   display: block;
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--white);
+  color: var(--navy);
 }
 
 .options input {
-  accent-color: var(--lime);
+  accent-color: var(--periwinkle);
 }
 
 /* ===== Progress ===== */
@@ -684,21 +678,21 @@ h2 {
   height: 10px;
   overflow: hidden;
   appearance: none;
-  background: var(--card-strong);
+  background: var(--lavender);
   border: none;
   border-radius: var(--radius-pill);
 }
 
 .progress ::-webkit-progress-bar {
-  background: var(--card-strong);
+  background: var(--lavender);
 }
 
 .progress ::-webkit-progress-value {
-  background: var(--lime);
+  background: var(--periwinkle);
 }
 
 .progress ::-moz-progress-bar {
-  background: var(--lime);
+  background: var(--periwinkle);
 }
 
 /* ===== Result ===== */
@@ -738,7 +732,7 @@ h2 {
 }
 
 .result-stats .savings {
-  color: var(--lime);
+  color: var(--periwinkle-text);
 }
 
 /* ===== Error message ===== */
