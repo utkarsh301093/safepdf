@@ -13,7 +13,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
-    "dev": "node --watch-path=src --watch-path=scripts scripts/dev.mjs",
+    "dev": "node --watch-path=src --watch-path=content --watch-path=scripts scripts/dev.mjs",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "npm run test:unit && npm run test:e2e",
@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@fontsource-variable/outfit": "5.3.1",
+    "marked": "18.4.2",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438"
   },

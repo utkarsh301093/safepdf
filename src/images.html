@@ -3,18 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Turn images into a PDF without uploading them | Safe PDF</title>
+    <title>JPG to PDF without uploading your photos | Safe PDF</title>
     <meta
       name="description"
-      content="Turn photos and scans into one PDF in your browser. Your images are never uploaded. Free, with no account."
+      content="Turn JPG, PNG and other images into one PDF in your browser. Your photos are never uploaded. Free, with no account and no watermark."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://safepdf.dev/images" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
-    <meta property="og:title" content="Turn images into a PDF without uploading them | Safe PDF" />
+    <meta property="og:title" content="JPG to PDF without uploading your photos | Safe PDF" />
     <meta
       property="og:description"
-      content="Turn photos and scans into one PDF in your browser. Your images are never uploaded. Free, with no account."
+      content="Turn JPG, PNG and other images into one PDF in your browser. Your photos are never uploaded. Free, with no account and no watermark."
     />
     <meta property="og:url" content="https://safepdf.dev/images" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
@@ -33,20 +34,70 @@
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/images.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://safepdf.dev/images#app",
+            "name": "Safe PDF: Images to PDF",
+            "url": "https://safepdf.dev/images",
+            "description": "Turn JPG, PNG and other images into one PDF in your browser. Your photos are never uploaded. Free, with no account and no watermark.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://safepdf.dev/about#utkarsh",
+              "@type": "Person",
+              "name": "Utkarsh Singhai"
+            },
+            "isPartOf": {
+              "@id": "https://safepdf.dev/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Safe PDF",
+                "item": "https://safepdf.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Images to PDF",
+                "item": "https://safepdf.dev/images"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="navbar">
       <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
-      <nav aria-label="Tools">
+      <nav aria-label="Main">
         <ul class="navbar-links">
-          <li><a href="/compress">Compress</a></li>
-          <li><a href="/merge">Merge</a></li>
-          <li><a href="/split">Split</a></li>
-          <li><a href="/organize">Organize</a></li>
-          <li><a href="/images" aria-current="page">Images to PDF</a></li>
+          <li class="navbar-tool"><a href="/compress">Compress</a></li>
+          <li class="navbar-tool"><a href="/merge">Merge</a></li>
+          <li class="navbar-tool"><a href="/split">Split</a></li>
+          <li class="navbar-tool"><a href="/organize">Organize</a></li>
+          <li class="navbar-tool"><a href="/images" aria-current="page">Images to PDF</a></li>
           <li class="navbar-all"><a href="/#tools">All tools</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
         </ul>
       </nav>
     </header>
@@ -104,6 +155,38 @@
         <button type="button" class="btn btn-primary" id="download">Download PDF</button
         ><button type="button" class="btn btn-secondary btn-sm" id="reset">Start again</button>
       </section>
+      <section class="tool-guide prose" aria-labelledby="guide-title">
+        <h2 id="guide-title">How to turn images into a PDF</h2>
+        <ol>
+          <li>Choose your JPG or PNG images, or drop them on this page.</li>
+          <li>Put them in order by dragging them or using the arrows.</li>
+          <li>Make the PDF and download it. Each image gets its own A4 page.</li>
+        </ol>
+        <h2>Your photo’s location stays out of it</h2>
+        <p>
+          Photos often carry hidden details, such as where and when they were taken. This tool
+          redraws each image before adding it, so those details aren’t in the PDF. Anything you can
+          see in the picture is still there, of course.
+        </p>
+        <h2>Common questions</h2>
+        <h3>Are my photos uploaded?</h3>
+        <p>
+          No. The PDF is made on your device, and it works with the Wi-Fi off once the page says
+          it’s ready.
+        </p>
+        <h3>Can I use iPhone photos?</h3>
+        <p>
+          Yes, if they’re JPG. iPhones often save photos as HEIC, which some browsers can’t open. If
+          yours can’t, the tool asks for a JPG or PNG.
+        </p>
+        <h3>Does the quality change?</h3>
+        <p>
+          A little. Images are saved again as high-quality JPGs, and very large ones are scaled down
+          to 16 megapixels.
+        </p>
+        <h3>How do I make the PDF smaller?</h3>
+        <p>Run it through <a href="/compress">Compress</a> on Medium.</p>
+      </section>
     </main>
     <template id="file-template">
       <li class="file-card" draggable="true">
@@ -125,10 +208,19 @@
       </li>
     </template>
     <footer class="footer">
-      <p>
-        No uploads. No accounts. No tracking.
-        <a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a>
-      </p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/compress">Compress PDF</a></li>
+          <li><a href="/merge">Merge PDFs</a></li>
+          <li><a href="/split">Split PDF</a></li>
+          <li><a href="/organize">Organize PDF</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a></li>
+        </ul>
+      </nav>
+      <p>No uploads. No accounts. No tracking.</p>
     </footer>
   </body>
 </html>

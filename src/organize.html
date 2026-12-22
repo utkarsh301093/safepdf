@@ -3,21 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Reorder, rotate and delete PDF pages without uploading | Safe PDF</title>
+    <title>Reorder, rotate or delete PDF pages, no upload | Safe PDF</title>
     <meta
       name="description"
-      content="Reorder, rotate and delete PDF pages in your browser. Your file is never uploaded. Free, with no account."
+      content="Reorder, rotate and delete PDF pages in your browser, with a preview of each page. Your file is never uploaded. Free, with no account."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://safepdf.dev/organize" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
-    <meta
-      property="og:title"
-      content="Reorder, rotate and delete PDF pages without uploading | Safe PDF"
-    />
+    <meta property="og:title" content="Reorder, rotate or delete PDF pages, no upload | Safe PDF" />
     <meta
       property="og:description"
-      content="Reorder, rotate and delete PDF pages in your browser. Your file is never uploaded. Free, with no account."
+      content="Reorder, rotate and delete PDF pages in your browser, with a preview of each page. Your file is never uploaded. Free, with no account."
     />
     <meta property="og:url" content="https://safepdf.dev/organize" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
@@ -36,20 +34,70 @@
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/organize.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://safepdf.dev/organize#app",
+            "name": "Safe PDF: Organize PDF",
+            "url": "https://safepdf.dev/organize",
+            "description": "Reorder, rotate and delete PDF pages in your browser, with a preview of each page. Your file is never uploaded. Free, with no account.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://safepdf.dev/about#utkarsh",
+              "@type": "Person",
+              "name": "Utkarsh Singhai"
+            },
+            "isPartOf": {
+              "@id": "https://safepdf.dev/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Safe PDF",
+                "item": "https://safepdf.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Organize PDF",
+                "item": "https://safepdf.dev/organize"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="navbar">
       <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
-      <nav aria-label="Tools">
+      <nav aria-label="Main">
         <ul class="navbar-links">
-          <li><a href="/compress">Compress</a></li>
-          <li><a href="/merge">Merge</a></li>
-          <li><a href="/split">Split</a></li>
-          <li><a href="/organize" aria-current="page">Organize</a></li>
-          <li><a href="/images">Images to PDF</a></li>
+          <li class="navbar-tool"><a href="/compress">Compress</a></li>
+          <li class="navbar-tool"><a href="/merge">Merge</a></li>
+          <li class="navbar-tool"><a href="/split">Split</a></li>
+          <li class="navbar-tool"><a href="/organize" aria-current="page">Organize</a></li>
+          <li class="navbar-tool"><a href="/images">Images to PDF</a></li>
           <li class="navbar-all"><a href="/#tools">All tools</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
         </ul>
       </nav>
     </header>
@@ -107,6 +155,40 @@
         <button type="button" class="btn btn-primary" id="download">Download PDF</button
         ><button type="button" class="btn btn-secondary btn-sm" id="reset">Organize another</button>
       </section>
+      <section class="tool-guide prose" aria-labelledby="guide-title">
+        <h2 id="guide-title">How to reorder, rotate or delete pages</h2>
+        <ol>
+          <li>Choose a PDF, or drop it on this page. You’ll see a preview of every page.</li>
+          <li>
+            Drag pages or use the arrows to reorder them. Use ↻ to rotate a page and ✕ to delete it.
+          </li>
+          <li>Save and download the new PDF.</li>
+        </ol>
+        <h2>What changes in the new file</h2>
+        <p>
+          Rotated pages stay rotated for anyone who opens the file. Deleted pages are removed
+          completely, not only hidden. Bookmarks are dropped, fillable forms may stop working and
+          digital signatures are no longer valid.
+        </p>
+        <p>
+          The new PDF also leaves behind the old title, author and other document details.
+          <a href="/blog/hidden-information-in-pdfs">Here’s what else a PDF can give away</a>.
+        </p>
+        <h2>Common questions</h2>
+        <h3>Is my PDF uploaded?</h3>
+        <p>No. The previews and the new file are both made on your device.</p>
+        <h3>Can I undo a deleted page?</h3>
+        <p>
+          Not one page at a time. Choose the file again to start over. Your original isn’t changed.
+        </p>
+        <h3>Can I move pages between two PDFs?</h3>
+        <p><a href="/merge">Merge</a> the PDFs first, then reorder the pages here.</p>
+        <h3>Why is my rotated PDF sideways again next time?</h3>
+        <p>
+          Some PDF readers only rotate the view. Rotating the page here changes the file itself, so
+          it stays that way.
+        </p>
+      </section>
     </main>
     <template id="page-template"
       ><li class="page-card" draggable="true">
@@ -121,10 +203,19 @@
       </li></template
     >
     <footer class="footer">
-      <p>
-        No uploads. No accounts. No tracking.
-        <a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a>
-      </p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/compress">Compress PDF</a></li>
+          <li><a href="/merge">Merge PDFs</a></li>
+          <li><a href="/split">Split PDF</a></li>
+          <li><a href="/organize">Organize PDF</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a></li>
+        </ul>
+      </nav>
+      <p>No uploads. No accounts. No tracking.</p>
     </footer>
   </body>
 </html>

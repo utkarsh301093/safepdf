@@ -184,6 +184,20 @@ h2 {
   color: inherit;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
 /* ===== Wi-Fi status ===== */
 .status {
   display: inline-flex;
@@ -575,6 +589,13 @@ h2 {
   color: var(--lime);
 }
 
+.why-link {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 6px 0;
+  color: var(--white);
+}
+
 .why-picture {
   width: 100%;
   max-width: 520px;
@@ -755,6 +776,190 @@ h2 {
   }
 }
 
+/* ===== Reading: About, the blog and the guides on tool pages ===== */
+.article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.article h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.prose > * + * {
+  margin-top: 18px;
+}
+
+.prose h2 {
+  margin-top: 48px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.prose h3 {
+  margin-top: 28px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.prose h3 + p {
+  margin-top: 6px;
+}
+
+.prose a,
+.more-link {
+  color: var(--periwinkle-text);
+}
+
+.prose ol,
+.prose ul {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 8px;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose code {
+  padding: 2px 6px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  background: var(--lavender-soft);
+  border-radius: 6px;
+}
+
+.lead {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.article h1 + .lead {
+  margin-top: 20px;
+}
+
+.breadcrumb,
+.byline {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  width: 100%;
+  background: var(--white);
+  border-collapse: collapse;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--lavender);
+}
+
+.table-scroll th {
+  font-weight: 600;
+  background: var(--lavender-soft);
+}
+
+.tool-guide {
+  margin-top: 56px;
+}
+
+.tool-guide h2:first-child {
+  margin-top: 0;
+}
+
+.tool-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 56px;
+  padding: 28px;
+  color: var(--white);
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+}
+
+.callout-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.related {
+  margin-top: 56px;
+}
+
+.related h2,
+.guides h2,
+.blog-index h2 {
+  font-size: 1.75rem;
+}
+
+.blog-index section {
+  margin-top: 48px;
+}
+
+.topic-text {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.post-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  list-style: none;
+}
+
+.guides .post-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.post-card {
+  display: block;
+  height: 100%;
+  padding: 20px 24px;
+  color: var(--navy);
+  text-decoration: none;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: background 0.2s;
+}
+
+.post-card:hover {
+  background: var(--lavender-soft);
+}
+
+.post-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.post-card p {
+  color: var(--muted);
+}
+
 .not-found {
   display: flex;
   flex-direction: column;
@@ -870,6 +1075,15 @@ h2 {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--card-hover);
+}
+
+.btn-lime {
+  color: var(--navy);
+  background: var(--lime);
+}
+
+.btn-lime:hover {
+  background: var(--white);
 }
 
 .btn-secondary {
@@ -1224,16 +1438,18 @@ h2 {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   /* The links to every tool don't fit, so one link leads to the list on the home page. */
-  .navbar-links li:not(.navbar-all) {
+  .navbar-tool {
     display: none;
   }
 
   .navbar-all {
     display: block;
   }
+}
 
+@media (max-width: 700px) {
   .tools .tool-card {
     grid-column: 1 / -1;
   }
@@ -1255,7 +1471,12 @@ h2 {
     gap: 0;
   }
 
+  .navbar-links a {
+    padding: 10px 8px;
+  }
+
   .home,
+  .article,
   .tool-page {
     padding-right: 16px;
     padding-left: 16px;

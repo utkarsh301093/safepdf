@@ -3,18 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Split a PDF without uploading it | Safe PDF</title>
+    <title>Split a PDF or extract pages, no upload | Safe PDF</title>
     <meta
       name="description"
-      content="Split a PDF or take pages out of it, in your browser. Your file is never uploaded. Free, with no account."
+      content="Split a PDF into parts or extract only the pages you need, in your browser. Your file is never uploaded. Free, with no account."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://safepdf.dev/split" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
-    <meta property="og:title" content="Split a PDF without uploading it | Safe PDF" />
+    <meta property="og:title" content="Split a PDF or extract pages, no upload | Safe PDF" />
     <meta
       property="og:description"
-      content="Split a PDF or take pages out of it, in your browser. Your file is never uploaded. Free, with no account."
+      content="Split a PDF into parts or extract only the pages you need, in your browser. Your file is never uploaded. Free, with no account."
     />
     <meta property="og:url" content="https://safepdf.dev/split" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
@@ -33,20 +34,70 @@
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/split.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://safepdf.dev/split#app",
+            "name": "Safe PDF: Split PDF",
+            "url": "https://safepdf.dev/split",
+            "description": "Split a PDF into parts or extract only the pages you need, in your browser. Your file is never uploaded. Free, with no account.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://safepdf.dev/about#utkarsh",
+              "@type": "Person",
+              "name": "Utkarsh Singhai"
+            },
+            "isPartOf": {
+              "@id": "https://safepdf.dev/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Safe PDF",
+                "item": "https://safepdf.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Split PDF",
+                "item": "https://safepdf.dev/split"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="navbar">
       <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
-      <nav aria-label="Tools">
+      <nav aria-label="Main">
         <ul class="navbar-links">
-          <li><a href="/compress">Compress</a></li>
-          <li><a href="/merge">Merge</a></li>
-          <li><a href="/split" aria-current="page">Split</a></li>
-          <li><a href="/organize">Organize</a></li>
-          <li><a href="/images">Images to PDF</a></li>
+          <li class="navbar-tool"><a href="/compress">Compress</a></li>
+          <li class="navbar-tool"><a href="/merge">Merge</a></li>
+          <li class="navbar-tool"><a href="/split" aria-current="page">Split</a></li>
+          <li class="navbar-tool"><a href="/organize">Organize</a></li>
+          <li class="navbar-tool"><a href="/images">Images to PDF</a></li>
           <li class="navbar-all"><a href="/#tools">All tools</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
         </ul>
       </nav>
     </header>
@@ -131,6 +182,44 @@
         <ul id="result-list" class="file-list"></ul>
         <button type="button" class="btn btn-secondary btn-sm" id="reset">Split another</button>
       </section>
+      <section class="tool-guide prose" aria-labelledby="guide-title">
+        <h2 id="guide-title">How to split a PDF</h2>
+        <ol>
+          <li>Choose a PDF with two pages or more, or drop it on this page.</li>
+          <li>
+            Type the pages you want, such as 1-3, 5. Each part between commas becomes its own PDF.
+          </li>
+          <li>Choose separate PDFs or one PDF, then download the result.</li>
+        </ol>
+        <h2>Taking out only a few pages</h2>
+        <p>
+          To extract pages into a single file, list them and choose <strong>One PDF</strong>.
+          They’re saved in the order you typed, so 5, 1-3 puts page 5 first.
+        </p>
+        <p>
+          Pages you leave out are really gone. A page can stay hidden inside a PDF when another page
+          links to it, so this tool takes those out too. Bookmarks are dropped and fillable forms
+          may stop working.
+        </p>
+        <h2>Common questions</h2>
+        <h3>Is my PDF uploaded?</h3>
+        <p>
+          No. It’s split on your own device, and it works with the Wi-Fi off once the page says it’s
+          ready.
+        </p>
+        <h3>Does splitting lower the quality?</h3>
+        <p>No. Pages are copied as they are, so text and images stay the same.</p>
+        <h3>Can I see the pages before choosing them?</h3>
+        <p>
+          Not here. If you’d rather pick pages by looking at them,
+          <a href="/organize">Organize</a> shows a preview of each one and lets you delete the rest.
+        </p>
+        <h3>Can I split a signed PDF?</h3>
+        <p>
+          Yes, but a digital signature won’t be valid in the new files.
+          <a href="/blog/edit-a-signed-pdf">Here’s what to do instead</a>.
+        </p>
+      </section>
     </main>
     <template id="result-template"
       ><li class="file-card">
@@ -142,10 +231,19 @@
       </li></template
     >
     <footer class="footer">
-      <p>
-        No uploads. No accounts. No tracking.
-        <a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a>
-      </p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/compress">Compress PDF</a></li>
+          <li><a href="/merge">Merge PDFs</a></li>
+          <li><a href="/split">Split PDF</a></li>
+          <li><a href="/organize">Organize PDF</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a></li>
+        </ul>
+      </nav>
+      <p>No uploads. No accounts. No tracking.</p>
     </footer>
   </body>
 </html>

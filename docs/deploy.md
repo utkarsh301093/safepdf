@@ -16,6 +16,13 @@ After that, every push to `main` deploys.
 
 To deploy from a computer instead (Node.js 22 or newer), run `npm run build`, then `npx wrangler deploy`.
 
+## Search engines
+
+1. In Cloudflare, open **SSL/TLS → Edge Certificates** for `safepdf.dev` and turn on **Always Use HTTPS**, so the `http://` address redirects instead of serving a second copy of the site.
+2. In [Google Search Console](https://search.google.com/search-console), add `safepdf.dev` as a **Domain** property and verify it with the DNS record it gives you. This adds nothing to the pages.
+3. Under **Sitemaps**, submit `https://safepdf.dev/sitemap.xml`. Then inspect the home page, the tools and the blog, and request indexing for each.
+4. In [Bing Webmaster Tools](https://www.bing.com/webmasters), import the site from Search Console.
+
 ## Keep these off
 
 For `safepdf.dev`, leave Web Analytics, Rocket Loader and Zaraz off. They add scripts to the pages, which would make the privacy claims untrue. The security policy should block most of what they add, but don't rely on that.

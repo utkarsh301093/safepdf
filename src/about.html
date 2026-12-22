@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why I built Safe PDF, a PDF tool without uploads | About</title>
+    <meta
+      name="description"
+      content="The story behind Safe PDF. Why Utkarsh Singhai built PDF tools that never upload your files, how they stay private and what they can’t do."
+    />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href="https://safepdf.dev/about" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Safe PDF" />
+    <meta property="og:title" content="Why I built Safe PDF, a PDF tool without uploads | About" />
+    <meta
+      property="og:description"
+      content="The story behind Safe PDF. Why Utkarsh Singhai built PDF tools that never upload your files, how they stay private and what they can’t do."
+    />
+    <meta property="og:url" content="https://safepdf.dev/about" />
+    <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Safe PDF tool to compress, merge, split and organize PDFs"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/vendor/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "url": "https://safepdf.dev/about",
+        "name": "Why I built Safe PDF",
+        "isPartOf": {
+          "@id": "https://safepdf.dev/#website"
+        },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://safepdf.dev/about#utkarsh",
+          "name": "Utkarsh Singhai",
+          "url": "https://safepdf.dev/about",
+          "sameAs": [
+            "https://utkarshsingh.ai/",
+            "https://www.linkedin.com/in/utkarshsinghai/",
+            "https://github.com/utkarsh301093"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+      <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
+      <nav aria-label="Main">
+        <ul class="navbar-links">
+          <li class="navbar-tool"><a href="/compress">Compress</a></li>
+          <li class="navbar-tool"><a href="/merge">Merge</a></li>
+          <li class="navbar-tool"><a href="/split">Split</a></li>
+          <li class="navbar-tool"><a href="/organize">Organize</a></li>
+          <li class="navbar-tool"><a href="/images">Images to PDF</a></li>
+          <li class="navbar-all"><a href="/#tools">All tools</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="article">
+      <article class="prose">
+        <h1>Why I built <span class="hl">Safe PDF</span></h1>
+        <p class="lead">
+          Uploading your most sensitive documents to a random website is scary. You don’t know what
+          they might do with them.
+        </p>
+        <p>
+          And it’s usually the files you least want to hand over. A visa form wants your passport
+          under a certain size. A landlord wants your payslips in one PDF. You search for a free
+          tool, and the first thing it asks you to do is upload the file.
+        </p>
+        <p>
+          I’m Utkarsh, and I was the first user. I wanted something that did these small jobs
+          without my documents going anywhere, so I left the server out. Your browser does the work,
+          and there’s nowhere for your files to go.
+        </p>
+
+        <h2>How it started</h2>
+        <p>
+          The first version went up in March 2026 and was called PrivatePDF. It could compress and
+          merge, it worked offline and it had five more tools marked “coming soon”.
+        </p>
+        <p>
+          In December I wanted to make the code public, so I read through it properly. The page said
+          “no tracking”, but it was loading its fonts from Google and some of its code from two
+          other sites. Your files never left your device, but those companies could see that you’d
+          visited. The claim wasn’t quite true.
+        </p>
+        <p>
+          So I rebuilt it as Safe PDF. The fonts and libraries now come from the site itself, and
+          the browser is told to block connections to anywhere else. The “coming soon” cards are
+          gone too. A tool is only listed once it works, and there are five of them today.
+        </p>
+
+        <h2>How it stays private</h2>
+        <ul>
+          <li>
+            <strong>No server for your files.</strong> The site is a set of plain files. Your PDFs
+            are opened, changed and saved in your browser’s memory.
+          </li>
+          <li>
+            <strong>It works with the Wi-Fi off.</strong> After one visit your browser keeps the
+            whole site. You can disconnect and check for yourself.
+          </li>
+          <li>
+            <strong>No tracking.</strong> There are no ads, cookies, analytics or accounts. The
+            company that hosts the site still sees ordinary requests for pages, including IP
+            addresses, as it does for any website.
+          </li>
+          <li>
+            <strong>The code is public.</strong> You can
+            <a href="https://github.com/utkarsh301093/safepdf">read it on GitHub</a>, and the
+            license lets you use it too. The tests fail if a page contacts another site.
+          </li>
+        </ul>
+        <p>
+          If you’d like to test it, here’s
+          <a href="/blog/check-if-a-pdf-tool-uploads-your-files"
+            >how to check if any PDF tool uploads your files</a
+          >.
+        </p>
+
+        <h2>What it can’t do</h2>
+        <p>
+          It can’t edit text, add signatures or fill in forms, and it can’t open password-protected
+          files. Compress stops at 100 MB, because your device is doing the work. I’ve only tested
+          it in Chrome’s engine so far, so if something looks wrong in Safari or Firefox, please
+          <a href="https://github.com/utkarsh301093/safepdf/issues">tell me on GitHub</a>. Don’t
+          attach a private PDF there, because everyone can see it.
+        </p>
+
+        <h2>Who makes it</h2>
+        <p id="utkarsh">
+          Safe PDF is made by me, Utkarsh Singhai. I’m an ex-founder and product leader, and I’m
+          doing my MBA at Kellogg. I build small tools like this one in my own time. You can see the
+          others at <a href="https://utkarshsingh.ai/">utkarshsingh.ai</a>, or find me on
+          <a href="https://www.linkedin.com/in/utkarshsinghai/">LinkedIn</a>.
+        </p>
+        <p>It’s free, and there’s nothing to sign up for.</p>
+      </article>
+      <aside class="tool-callout" aria-label="Try the tools">
+        <div>
+          <p class="callout-title">Try it with your Wi-Fi off</p>
+          <p>Compress, merge, split and organize PDFs.</p>
+        </div>
+        <a class="btn btn-lime" href="/#tools">See the tools</a>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/compress">Compress PDF</a></li>
+          <li><a href="/merge">Merge PDFs</a></li>
+          <li><a href="/split">Split PDF</a></li>
+          <li><a href="/organize">Organize PDF</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a></li>
+        </ul>
+      </nav>
+      <p>No uploads. No accounts. No tracking.</p>
+    </footer>
+  </body>
+</html>

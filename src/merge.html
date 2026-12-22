@@ -3,18 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Merge PDFs without uploading them | Safe PDF</title>
+    <title>Merge PDF files without uploading them | Safe PDF</title>
     <meta
       name="description"
-      content="Combine PDFs into one file in your browser. Your files are never uploaded. Free, with no account."
+      content="Combine PDFs into one file in your browser, in the order you want. Your files are never uploaded. Free, with no account and no watermark."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://safepdf.dev/merge" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
-    <meta property="og:title" content="Merge PDFs without uploading them | Safe PDF" />
+    <meta property="og:title" content="Merge PDF files without uploading them | Safe PDF" />
     <meta
       property="og:description"
-      content="Combine PDFs into one file in your browser. Your files are never uploaded. Free, with no account."
+      content="Combine PDFs into one file in your browser, in the order you want. Your files are never uploaded. Free, with no account and no watermark."
     />
     <meta property="og:url" content="https://safepdf.dev/merge" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
@@ -33,20 +34,70 @@
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/merge.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://safepdf.dev/merge#app",
+            "name": "Safe PDF: Merge PDFs",
+            "url": "https://safepdf.dev/merge",
+            "description": "Combine PDFs into one file in your browser, in the order you want. Your files are never uploaded. Free, with no account and no watermark.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://safepdf.dev/about#utkarsh",
+              "@type": "Person",
+              "name": "Utkarsh Singhai"
+            },
+            "isPartOf": {
+              "@id": "https://safepdf.dev/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Safe PDF",
+                "item": "https://safepdf.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Merge PDFs",
+                "item": "https://safepdf.dev/merge"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="navbar">
       <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
-      <nav aria-label="Tools">
+      <nav aria-label="Main">
         <ul class="navbar-links">
-          <li><a href="/compress">Compress</a></li>
-          <li><a href="/merge" aria-current="page">Merge</a></li>
-          <li><a href="/split">Split</a></li>
-          <li><a href="/organize">Organize</a></li>
-          <li><a href="/images">Images to PDF</a></li>
+          <li class="navbar-tool"><a href="/compress">Compress</a></li>
+          <li class="navbar-tool"><a href="/merge" aria-current="page">Merge</a></li>
+          <li class="navbar-tool"><a href="/split">Split</a></li>
+          <li class="navbar-tool"><a href="/organize">Organize</a></li>
+          <li class="navbar-tool"><a href="/images">Images to PDF</a></li>
           <li class="navbar-all"><a href="/#tools">All tools</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
         </ul>
       </nav>
     </header>
@@ -118,6 +169,35 @@
         <button type="button" class="btn btn-primary" id="download">Download merged PDF</button>
         <button type="button" class="btn btn-secondary btn-sm" id="reset">Merge more files</button>
       </section>
+      <section class="tool-guide prose" aria-labelledby="guide-title">
+        <h2 id="guide-title">How to merge PDFs</h2>
+        <ol>
+          <li>Choose two or more PDFs, or drop them on this page.</li>
+          <li>Put them in order by dragging them or using the arrows.</li>
+          <li>Merge them and download the new PDF.</li>
+        </ol>
+        <h2>What stays and what goes</h2>
+        <p>
+          The pages are copied as they are, so text stays selectable and the quality doesn’t change.
+          Bookmarks are dropped and fillable forms may stop working, so fill them in first. Digital
+          signatures are no longer valid in the merged file.
+        </p>
+        <h2>Common questions</h2>
+        <h3>Are my files uploaded?</h3>
+        <p>No. Your browser joins them on your device. There’s no server that receives them.</p>
+        <h3>How many PDFs can I merge?</h3>
+        <p>There’s no set limit. Very large files depend on how much memory your device has.</p>
+        <h3>Can I merge a PDF with a photo?</h3>
+        <p>
+          Yes. Turn the photo into a PDF with <a href="/images">Images to PDF</a> first, then merge
+          the two.
+        </p>
+        <h3>Can I do this without a website?</h3>
+        <p>
+          On a Mac or an iPhone, yes.
+          <a href="/blog/combine-pdfs-without-adobe">Here’s how to combine PDFs on each device</a>.
+        </p>
+      </section>
     </main>
 
     <template id="file-template">
@@ -141,10 +221,19 @@
     </template>
 
     <footer class="footer">
-      <p>
-        No uploads. No accounts. No tracking.
-        <a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a>
-      </p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/compress">Compress PDF</a></li>
+          <li><a href="/merge">Merge PDFs</a></li>
+          <li><a href="/split">Split PDF</a></li>
+          <li><a href="/organize">Organize PDF</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a></li>
+        </ul>
+      </nav>
+      <p>No uploads. No accounts. No tracking.</p>
     </footer>
   </body>
 </html>

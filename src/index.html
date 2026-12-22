@@ -6,18 +6,19 @@
     <title>Safe PDF: compress, merge and split PDFs without uploading them</title>
     <meta
       name="description"
-      content="Compress, merge, split and organize PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
+      content="Free PDF tools that run in your browser. Compress, merge, split and organize PDFs or turn images into one. No uploads, no account, no tracking."
     />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://safepdf.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Safe PDF" />
     <meta
       property="og:title"
-      content="The Safe PDF tool to compress, merge, split and organize PDFs"
+      content="Safe PDF: compress, merge and split PDFs without uploading them"
     />
     <meta
       property="og:description"
-      content="Compress, merge, split and organize PDFs right in your browser. Your files stay on your device. No uploads, no account, no tracking."
+      content="Free PDF tools that run in your browser. Compress, merge, split and organize PDFs or turn images into one. No uploads, no account, no tracking."
     />
     <meta property="og:url" content="https://safepdf.dev/" />
     <meta property="og:image" content="https://safepdf.dev/icons/social.png" />
@@ -35,20 +36,79 @@
     <link rel="preload" href="/vendor/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
     <script type="module" src="/js/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://safepdf.dev/#website",
+            "name": "Safe PDF",
+            "alternateName": ["SafePDF", "safepdf.dev"],
+            "url": "https://safepdf.dev/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://safepdf.dev/about#utkarsh"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://safepdf.dev/#app",
+            "name": "Safe PDF",
+            "url": "https://safepdf.dev/",
+            "description": "Compress, merge, split and organize PDFs in your browser without uploading them.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Compress PDF",
+              "Merge PDFs",
+              "Split PDF",
+              "Reorder, rotate and delete PDF pages",
+              "Images to PDF"
+            ],
+            "image": "https://safepdf.dev/icons/social.png",
+            "license": "https://opensource.org/license/mit",
+            "author": {
+              "@id": "https://safepdf.dev/about#utkarsh"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://safepdf.dev/about#utkarsh",
+            "name": "Utkarsh Singhai",
+            "url": "https://safepdf.dev/about",
+            "sameAs": [
+              "https://utkarshsingh.ai/",
+              "https://www.linkedin.com/in/utkarshsinghai/",
+              "https://github.com/utkarsh301093"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="navbar">
       <a href="/" class="navbar-brand">Safe <span class="hl">PDF</span></a>
-      <nav aria-label="Tools">
+      <nav aria-label="Main">
         <ul class="navbar-links">
-          <li><a href="/compress">Compress</a></li>
-          <li><a href="/merge">Merge</a></li>
-          <li><a href="/split">Split</a></li>
-          <li><a href="/organize">Organize</a></li>
-          <li><a href="/images">Images to PDF</a></li>
+          <li class="navbar-tool"><a href="/compress">Compress</a></li>
+          <li class="navbar-tool"><a href="/merge">Merge</a></li>
+          <li class="navbar-tool"><a href="/split">Split</a></li>
+          <li class="navbar-tool"><a href="/organize">Organize</a></li>
+          <li class="navbar-tool"><a href="/images">Images to PDF</a></li>
           <li class="navbar-all"><a href="/#tools">All tools</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
         </ul>
       </nav>
     </header>
@@ -154,6 +214,7 @@
             what they might do with them.
           </p>
           <p class="why-answer">That’s why, Safe&nbsp;PDF.</p>
+          <a class="why-link" href="/about">Read the whole story</a>
         </div>
         <svg class="why-picture" viewBox="0 0 480 320" aria-hidden="true">
           <g class="stranger">
@@ -189,6 +250,45 @@
           </g>
         </svg>
       </section>
+      <section class="guides" aria-labelledby="guides-title">
+        <h2 id="guides-title">Guides</h2>
+        <ul class="post-list">
+          <li>
+            <a class="post-card" href="/blog/is-it-safe-to-upload-pdfs-online"
+              ><h3>Is it safe to upload PDFs to online tools?</h3>
+              <p>What happens to your file and which ones to keep on your device.</p></a
+            >
+          </li>
+          <li>
+            <a class="post-card" href="/blog/check-if-a-pdf-tool-uploads-your-files"
+              ><h3>How to check if a PDF tool uploads your files</h3>
+              <p>Two tests that take about a minute.</p></a
+            >
+          </li>
+          <li>
+            <a class="post-card" href="/blog/hidden-information-in-pdfs"
+              ><h3>What a PDF gives away about you</h3>
+              <p>Names, old comments and text you thought you’d covered up.</p></a
+            >
+          </li>
+        </ul>
+        <a class="more-link" href="/blog">All guides</a>
+      </section>
     </main>
+    <footer class="footer">
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/compress">Compress PDF</a></li>
+          <li><a href="/merge">Merge PDFs</a></li>
+          <li><a href="/split">Split PDF</a></li>
+          <li><a href="/organize">Organize PDF</a></li>
+          <li><a href="/images">Images to PDF</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://github.com/utkarsh301093/safepdf">Source on GitHub</a></li>
+        </ul>
+      </nav>
+      <p>No uploads. No accounts. No tracking.</p>
+    </footer>
   </body>
 </html>

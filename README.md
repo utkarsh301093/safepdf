@@ -63,13 +63,16 @@ src/              The site
   js/lib/         PDF work and shared page behaviour
   sw.js           Offline support
   _headers        Security headers
+content/blog/     Blog posts, in Markdown
 scripts/          Build and local server
 tests/            Unit and browser tests
 ```
 
-The build copies `src/` to `dist/`, adds the libraries and fonts from `node_modules`, and lists the files to keep offline.
+The build copies `src/` to `dist/`, turns the posts in `content/blog/` into pages, adds the libraries and fonts from `node_modules`, and lists the files to keep offline. It also writes the sitemap, so new pages appear in it on their own.
 
-[pdf-lib](https://github.com/Hopding/pdf-lib) edits PDFs and [PDF.js](https://github.com/mozilla/pdf.js) draws them. The font is Outfit. Their licences are included in the build.
+The [content plan](docs/content-plan.md) says what the blog covers and how to add a post. `content/shell.html` holds the menu, footer and page details the blog shares, so change it together with the pages in `src/`.
+
+[pdf-lib](https://github.com/Hopding/pdf-lib) edits PDFs and [PDF.js](https://github.com/mozilla/pdf.js) draws them. [Marked](https://github.com/markedjs/marked) turns posts into HTML during the build and isn't sent to visitors. The font is Outfit. The licences of everything sent to visitors are included in the build.
 
 ## Deploying
 

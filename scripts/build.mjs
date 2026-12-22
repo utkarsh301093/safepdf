@@ -1,9 +1,10 @@
-// Assembles the site into dist/: copies src/, adds the third-party libraries and
-// fonts from node_modules, and writes the list of files the service worker caches.
+// Assembles the site into dist/: copies src/, adds the blog and the third-party libraries and
+// fonts from node_modules, and writes the sitemap and the list of files the service worker caches.
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBlog, SITE } from './blog.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -55,6 +56,36 @@ async function listFiles(dir) {
     .sort();
 }
 
+/** Lists every page search engines should index, with a date where one is known. */
+async function writeSitemap(posts) {
+  const updated = new Map(posts.map((post) => [`/blog/${post.slug}`, post.updated]));
+  updated.set(
+    '/blog',
+    posts
+      .map((post) => post.updated)
+      .sort()
+      .at(-1),
+  );
+
+  const entries = [];
+  for (const file of await listFiles(DIST)) {
+    if (!file.endsWith('.html')) continue;
+    if ((await readFile(path.join(DIST, file), 'utf8')).includes('content="noindex"')) continue;
+    const url = toUrl(file);
+    const date = updated.get(url);
+    entries.push(
+      `  <url><loc>${SITE}${url}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>\n`,
+    );
+  }
+  await writeFile(
+    path.join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('')}</urlset>
+`,
+  );
+}
+
 async function writePrecacheList() {
   const files = (await listFiles(DIST)).filter(isPrecached);
   const hash = createHash('sha256');
@@ -87,6 +118,7 @@ export async function build() {
     });
   }
 
+  await writeSitemap(await buildBlog(ROOT, DIST));
   const { version, urls } = await writePrecacheList();
   console.log(`Built dist/ (version ${version}, ${urls.length} files available offline)`);
 }

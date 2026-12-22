@@ -1,4 +1,5 @@
 dist/
+content/shell.html
 package-lock.json
 test-results/
 playwright-report/
