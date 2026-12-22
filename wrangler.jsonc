@@ -2,6 +2,8 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "safepdf",
   "compatibility_date": "2026-12-01",
+  // The site is only served from safepdf.dev, which is set up in the Cloudflare dashboard.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",

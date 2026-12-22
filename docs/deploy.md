@@ -9,10 +9,10 @@ The site is static files, served by Cloudflare Workers static assets. [`wrangler
    - Project name: `safepdf` (it must match `name` in `wrangler.jsonc`)
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-3. Deploy, then check the `workers.dev` address it gives you.
+3. Deploy. There's no `workers.dev` address to check, because `workers_dev` is off in `wrangler.jsonc`.
 4. In the project, go to **Settings → Domains & Routes**, add a **custom domain** and enter `safepdf.dev`. Cloudflare creates the DNS record and certificate.
 
-After that, every push to `main` deploys.
+After that, every push to `main` deploys. If one doesn't, check that Cloudflare's app can see this repository in GitHub under **Settings → Applications → Cloudflare Workers and Pages**.
 
 To deploy from a computer instead (Node.js 22 or newer), run `npm run build`, then `npx wrangler deploy`.
 
