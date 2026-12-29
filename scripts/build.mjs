@@ -38,6 +38,7 @@ const NOT_PRECACHED = [
   /^robots\.txt$/,
   /^sitemap\.xml$/,
   /^icons\/social\.png$/,
+  /^covers\//,
   /LICENSE/,
 ];
 const isPrecached = (file) => !NOT_PRECACHED.some((pattern) => pattern.test(file));

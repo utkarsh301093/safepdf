@@ -9,7 +9,8 @@ mindmap
       Upload PDFs online ★
       iLovePDF for sensitive files ★
       Check if a tool uploads ★
-      Smallpdf for sensitive files
+      Smallpdf for sensitive files ★
+      No download needed
       PDFs and AI chatbots
     2 Hidden information
       What a PDF gives away ★
@@ -58,8 +59,9 @@ Main page: `/blog/is-it-safe-to-upload-pdfs-online`. This is the topic to own, b
 | Is it safe to upload PDFs online              | is it safe to upload pdf online                                    | All tools       | Done   |
 | Is iLovePDF safe for sensitive documents      | is ilovepdf safe for sensitive documents, …confidential documents  | Compress        | Done   |
 | How to check if a PDF tool uploads your files | compress pdf without uploading online, split pdf without uploading | Compress        | Done   |
-| Is Smallpdf safe for sensitive documents      | is smallpdf safe, is smallpdf safe for sensitive documents         | Compress        | Next   |
+| Is Smallpdf safe for sensitive documents      | is smallpdf safe, is smallpdf safe for sensitive documents         | Compress        | Done   |
 | Is it safe to upload a PDF to ChatGPT         | is it safe to upload pdf to chatgpt                                | Split, Organize | Next   |
+| Why Safe PDF needs no download                | pdf tools no download, pdf editor works offline in browser         | All tools       | Next   |
 
 ### 2. Hidden information
 
@@ -141,3 +143,5 @@ related: combine-pdfs-without-adobe, hidden-information-in-pdfs
 - Say when Safe PDF isn't the right tool.
 - Change `updated` only when the content really changes.
 - Link to the topic's main page and to one tool.
+- Add a silent animated explainer near the top and one or two figures in the middle, as inline SVG with its CSS in `src/css/style.css`, since the security policy blocks inline styles. Give each a caption and an `aria-label` that says what it shows.
+- A post can set `image` and `imageAlt` for its own 1200 by 630 cover in `src/covers/`.

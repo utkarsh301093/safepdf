@@ -95,10 +95,35 @@ export function parsePost(slug, source) {
 export const jsonLd = (data) =>
   `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 
-function page(shell, { title, description, url, ogType = 'website', head = '', main }) {
-  const values = { title: escapeHtml(title), description: escapeHtml(description), url, ogType };
+// The social image every page uses unless a post names its own cover.
+const SOCIAL = {
+  image: `${SITE}/icons/social.png`,
+  imageAlt: 'The Safe PDF tool to compress, merge, split and organize PDFs',
+};
+
+function page(
+  shell,
+  {
+    title,
+    description,
+    url,
+    ogType = 'website',
+    head = '',
+    main,
+    image = SOCIAL.image,
+    imageAlt = SOCIAL.imageAlt,
+  },
+) {
+  const values = {
+    title: escapeHtml(title),
+    description: escapeHtml(description),
+    url,
+    ogType,
+    image,
+    imageAlt: escapeHtml(imageAlt),
+  };
   return shell
-    .replace(/\{\{(title|description|url|ogType)\}\}/g, (_, key) => values[key])
+    .replace(/\{\{(title|description|url|ogType|image|imageAlt)\}\}/g, (_, key) => values[key])
     .replace('{{head}}', () => head)
     .replace('{{main}}', () => main);
 }
@@ -125,6 +150,7 @@ function postPage(shell, post, posts) {
     name: 'Utkarsh Singhai',
     url: `${SITE}/about`,
   };
+  const image = post.image ? `${SITE}${post.image}` : SOCIAL.image;
   const updated =
     post.updated === post.published
       ? ''
@@ -135,6 +161,8 @@ function postPage(shell, post, posts) {
     description: post.description,
     url,
     ogType: 'article',
+    image,
+    imageAlt: post.imageAlt || SOCIAL.imageAlt,
     head: [
       `<meta property="article:published_time" content="${post.published}" />`,
       `<meta property="article:modified_time" content="${post.updated}" />`,
@@ -148,7 +176,7 @@ function postPage(shell, post, posts) {
             datePublished: post.published,
             dateModified: post.updated,
             articleSection: post.topic,
-            image: `${SITE}/icons/social.png`,
+            image,
             mainEntityOfPage: url,
             author,
             publisher: author,
