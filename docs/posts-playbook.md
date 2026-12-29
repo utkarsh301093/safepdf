@@ -48,6 +48,7 @@ Component code: /mnt/project-files/publication-sites/build (components_sid.py, c
 ## 5. Site mechanics (learned the hard way)
 
 **safepdf.dev** (repo utkarsh301093/safepdf, Cloudflare Workers deploys main)
+
 - Post = content/blog/<slug>.md with frontmatter: title, description, topic, tool, published, updated, related (3 slugs), image (/covers/<slug>.png), imageAlt. Cover goes in src/covers/.
 - CSP is style-src 'self'. No `<style>` blocks and no style="" attributes in the post. Run figures through to_site.csp_safe(), which moves CSS into src/css/style.css under "Figures in blog posts".
 - Palette: navy #1f1f33, lime #ccff00, periwinkle #807fff, text periwinkle #5a58e0, lavender #cfcdfe, lavender-soft #f0efff, card #312e4b, muted #56555a. Font Outfit.
@@ -55,6 +56,7 @@ Component code: /mnt/project-files/publication-sites/build (components_sid.py, c
 - Update docs/content-plan.md status for the post.
 
 **saasisdying.com** (repo utkarsh301093/saasisdying, private, Astro 5, Workers Builds deploys main)
+
 - Notes section: add an entry to src/lib-notes.ts, the body HTML (with SVG) in src/notes/<slug>.html, and a page in src/pages/notes/<slug>.astro copied from the first one. Cover in public/img/notes/<slug>.png. The sitemap picks notes up from lib-notes.ts.
 - Inline styles are allowed. Map figure colours to the design system: void #0E0F0D, panel #151713, line #2A2C27, ink #E9E7DF, dim #8D8F86, sodium #FFB000; fonts var(--font-display) Chakra Petch, var(--font-sans) Geist.
 - npm ci && npm run build before pushing.
