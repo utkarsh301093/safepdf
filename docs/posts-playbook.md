@@ -52,7 +52,7 @@ Component code: /mnt/project-files/publication-sites/build (components_sid.py, c
 - Post = content/blog/<slug>.md with frontmatter: title, description, topic, tool, published, updated, related (3 slugs), image (/covers/<slug>.png), imageAlt. Cover goes in src/covers/.
 - CSP is style-src 'self'. No `<style>` blocks and no style="" attributes in the post. Run figures through to_site.csp_safe(), which moves CSS into src/css/style.css under "Figures in blog posts".
 - Palette: navy #1f1f33, lime #ccff00, periwinkle #807fff, text periwinkle #5a58e0, lavender #cfcdfe, lavender-soft #f0efff, card #312e4b, muted #56555a. Font Outfit.
-- Before pushing: npm ci, npm run build, npm run test:unit, npm run lint (prettier --check must pass). E2E needs a Playwright browser, which the Duet sandbox can't download.
+- Before pushing anything, docs included: npm ci, npm run build, npm run test:unit, npm run lint (prettier --check covers every file, markdown too; run npx prettier --write on new files). E2E needs a Playwright browser, which the Duet sandbox can't download.
 - Update docs/content-plan.md status for the post.
 
 **saasisdying.com** (repo utkarsh301093/saasisdying, private, Astro 5, Workers Builds deploys main)
