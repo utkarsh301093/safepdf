@@ -20,13 +20,15 @@ The first two posts took four rounds of feedback. Every rule below comes from on
 - **Strong opinions with research.** A clear take in the first paragraph, backed by sourced facts. Give the other side credit where it's due. About 1,100 to 1,400 words.
 - **Safe PDF limits are "as of today".** Write "As of December 2026, Safe PDF can't..." and end with "I'll update this as Safe PDF adds tools." Never state a limit as permanent.
 - **Sources in one list at the end.** Heading "Sources", a line "All read <dates>.", then one line per page with its date and what it was used for. No per-sentence or per-row source tags, no "same page" cells, no source column in tables.
-- **Disclose bias.** On Safe PDF posts, say early that he built Safe PDF. On saasisdying, say Safe PDF is never graded in teardowns.
+- **No first person in videos and channel copy (his words, Dec 29: "dont use I anywhere, dont say I built it, keep it geeneric").** Scripts, on-screen text, titles and descriptions never say "I" or "I built". Bring Safe PDF in generically, like "That's where Safe PDF comes in" or "Safe PDF works differently". Whether the posts drop first person too is still his call; ask before changing a live post.
+- **Disclose bias, generically.** On Safe PDF posts, say early that Safe PDF is the site's own tool, without "I built". On saasisdying, say Safe PDF is never graded in teardowns.
 - **His voice** (utkarsh-voice skill): no em-dashes, no colons in body text, no comma before "and", no label-and-colon lead-ins, plain titles, no recap lists. FAQ answers are full sentences.
 
 ## 3. Visuals (his feedback, Dec 29)
 
 A post that is only text doesn't ship. Each post has:
 
+0. **Safe PDF uses a light background (his words, Dec 29: "use light background for it, and even for its youtube videos").** Covers, figures and Shorts for Safe PDF use white #FFFFFF with #F0EFFF panels, ink #1F1F33, dim #56555A, purple #5A58E0 / #807FFF accents, Inter. short2.py's palette override is the reference for Shorts. saasisdying keeps its dark palette.
 1. **Cover** 1200x630 PNG for og:image and the top of the post. Text template by default (covers.py). Use /gemini on his Mac only when the idea needs a real scene, and keep the title text out of the generated picture.
 2. **Silent animated explainer** right after the first paragraph. One inline SVG, 10 to 12 second CSS loop, three captions in turn, last one is the takeaway.
 3. **2 to 3 mid-post infographics**, each right after the paragraph it explains: stat strip, flow with moving dashes, quadrant, log bars, or fine/careful/keep-away tiers.
