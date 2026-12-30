@@ -2382,3 +2382,510 @@ h2 {
   font-size: 18px;
   font-weight: 800;
 }
+
+/* Figures for why-safe-pdf-needs-no-download */
+
+.nd-hero text {
+  font:
+    600 18px 'Outfit',
+    Inter,
+    system-ui,
+    sans-serif;
+  fill: #1f1f33;
+}
+.nd-hero .cap {
+  font-size: 23px;
+  font-weight: 700;
+  opacity: 0;
+}
+.nd-hero .sm {
+  font-size: 14px;
+  font-weight: 500;
+  fill: #56555a;
+}
+.nd-hero .lap {
+  fill: #f0efff;
+  stroke: #1f1f33;
+  stroke-width: 3;
+}
+.nd-hero .tab {
+  fill: #fff;
+  stroke: #807fff;
+  stroke-width: 2.5;
+}
+.nd-hero .bar {
+  fill: #807fff;
+}
+.nd-hero .bt {
+  font-size: 15px;
+  fill: #fff;
+}
+.nd-hero .srv {
+  fill: #fff;
+  stroke: #807fff;
+  stroke-width: 2.5;
+}
+.nd-hero .chip {
+  fill: #f0efff;
+  stroke: #5a58e0;
+  stroke-width: 2;
+}
+.nd-hero .ct {
+  font-size: 16px;
+  fill: #5a58e0;
+}
+.nd-hero .wire {
+  stroke: #807fff;
+  stroke-width: 3;
+  fill: none;
+  stroke-dasharray: 8 8;
+  animation: ndd 1.2s linear infinite;
+}
+@keyframes ndd {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.nd-hero .doc {
+  fill: #fff;
+  stroke: #312e4b;
+  stroke-width: 2.5;
+}
+.nd-hero .out {
+  fill: #807fff;
+  stroke: #312e4b;
+  stroke-width: 2.5;
+}
+.nd-hero .lime {
+  fill: #ccff00;
+}
+.nd-hero .x {
+  stroke: #c75c4a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.nd-hero .wifi {
+  fill: none;
+  stroke: #1f1f33;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+@keyframes nch0 {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translate(532px, -70px);
+  }
+  5% {
+    opacity: 1;
+  }
+  14%,
+  95% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+.nd-hero .ch0 {
+  animation: nch0 12s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes nch1 {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate(404px, -70px);
+  }
+  9% {
+    opacity: 1;
+  }
+  18%,
+  95% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+.nd-hero .ch1 {
+  animation: nch1 12s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes nch2 {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate(276px, -70px);
+  }
+  13% {
+    opacity: 1;
+  }
+  22%,
+  95% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+.nd-hero .ch2 {
+  animation: nch2 12s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+.nd-hero .wireg {
+  animation: ndw 12s infinite;
+}
+@keyframes ndw {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  36%,
+  96% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.nd-hero .s2 {
+  opacity: 0;
+  animation: nds2 12s infinite;
+}
+@keyframes nds2 {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  37%,
+  95% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.nd-hero .s3 {
+  opacity: 0;
+  animation: nds3 12s infinite;
+}
+@keyframes nds3 {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  65%,
+  95% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.nd-hero .into {
+  animation: ndin 12s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes ndin {
+  0%,
+  63% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  72% {
+    transform: translate(118px, 0);
+    opacity: 1;
+  }
+  74%,
+  100% {
+    transform: translate(118px, 0);
+    opacity: 0;
+  }
+}
+.nd-hero .gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ndsp 12s linear infinite;
+}
+@keyframes ndsp {
+  0%,
+  70% {
+    transform: rotate(0);
+  }
+  84%,
+  100% {
+    transform: rotate(240deg);
+  }
+}
+.nd-hero .made {
+  opacity: 0;
+  animation: ndm 12s infinite;
+}
+@keyframes ndm {
+  0%,
+  82% {
+    opacity: 0;
+    transform: translate(-16px, 0);
+  }
+  86%,
+  95% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.nd-hero .c1 {
+  animation: ndk1 12s infinite;
+}
+.nd-hero .c2 {
+  animation: ndk2 12s infinite;
+}
+.nd-hero .c3 {
+  animation: ndk3 12s infinite;
+}
+@keyframes ndk1 {
+  0%,
+  2% {
+    opacity: 0;
+  }
+  5%,
+  30% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ndk2 {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  36%,
+  59% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ndk3 {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  65%,
+  95% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-hero * {
+    animation: none !important;
+  }
+  .nd-hero .s2,
+  .nd-hero .s3,
+  .nd-hero .made,
+  .nd-hero .c3 {
+    opacity: 1;
+  }
+  .nd-hero .into,
+  .nd-hero .c1,
+  .nd-hero .c2 {
+    opacity: 0;
+  }
+  .nd-hero .wireg {
+    opacity: 0.15;
+  }
+}
+
+.nd-stack text {
+  font:
+    600 16px 'Outfit',
+    Inter,
+    system-ui,
+    sans-serif;
+  fill: #1f1f33;
+}
+.nd-stack .h {
+  font-size: 19px;
+  font-weight: 800;
+}
+.nd-stack .sm {
+  font-size: 14px;
+  font-weight: 500;
+  fill: #56555a;
+}
+.nd-stack .col {
+  fill: #fff;
+  stroke: #cfcdfe;
+  stroke-width: 2;
+}
+.nd-stack .tabc {
+  fill: #fff;
+  stroke: #807fff;
+  stroke-width: 3;
+}
+.nd-stack .lc {
+  fill: #f0efff;
+}
+.nd-stack .mc {
+  fill: #f0efff;
+  stroke: #5a58e0;
+  stroke-width: 1.5;
+}
+.nd-stack .wire {
+  stroke: #807fff;
+  stroke-width: 3;
+  fill: none;
+  stroke-dasharray: 8 8;
+  animation: nsd 1.2s linear infinite;
+}
+.nd-stack .wire2 {
+  stroke: #312e4b;
+}
+@keyframes nsd {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.nd-stack .ar {
+  fill: #807fff;
+}
+.nd-stack .ar2 {
+  fill: #312e4b;
+}
+.nd-stack .never {
+  fill: #ffe1e2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-stack * {
+    animation: none !important;
+  }
+}
+
+.nd-off text {
+  font:
+    600 16px 'Outfit',
+    Inter,
+    system-ui,
+    sans-serif;
+  fill: #1f1f33;
+}
+.nd-off .h {
+  font-size: 19px;
+  font-weight: 800;
+}
+.nd-off .sm {
+  font-size: 16px;
+  font-weight: 500;
+  fill: #56555a;
+}
+.nd-off .card {
+  fill: #fff;
+  stroke: #cfcdfe;
+  stroke-width: 2;
+}
+.nd-off .num {
+  fill: #5a58e0;
+}
+.nd-off .nt {
+  fill: #fff;
+  font-weight: 800;
+}
+.nd-off .trk {
+  fill: #fff;
+}
+.nd-off .fill {
+  fill: #807fff;
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: nof 9s ease-in-out infinite;
+}
+@keyframes nof {
+  0%,
+  4% {
+    transform: scaleX(0);
+  }
+  70%,
+  94% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes nos0 {
+  0%,
+  6% {
+    opacity: 0.3;
+  }
+  12%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.nd-off .st0 {
+  animation: nos0 9s infinite;
+}
+@keyframes nos1 {
+  0%,
+  32% {
+    opacity: 0.3;
+  }
+  38%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.nd-off .st1 {
+  animation: nos1 9s infinite;
+}
+@keyframes nos2 {
+  0%,
+  58% {
+    opacity: 0.3;
+  }
+  64%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.nd-off .st2 {
+  animation: nos2 9s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-off * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

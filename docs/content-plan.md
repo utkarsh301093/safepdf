@@ -10,7 +10,7 @@ mindmap
       iLovePDF for sensitive files ★
       Check if a tool uploads ★
       Smallpdf for sensitive files ★
-      No download needed
+      No download needed ★
       PDFs and AI chatbots
     2 Hidden information
       What a PDF gives away ★
@@ -61,7 +61,7 @@ Main page: `/blog/is-it-safe-to-upload-pdfs-online`. This is the topic to own, b
 | How to check if a PDF tool uploads your files | compress pdf without uploading online, split pdf without uploading | Compress        | Done   |
 | Is Smallpdf safe for sensitive documents      | is smallpdf safe, is smallpdf safe for sensitive documents         | Compress        | Done   |
 | Is it safe to upload a PDF to ChatGPT         | is it safe to upload pdf to chatgpt                                | Split, Organize | Next   |
-| Why Safe PDF needs no download                | pdf tools no download, pdf editor works offline in browser         | All tools       | Next   |
+| Why Safe PDF needs no download                | pdf tools no download, pdf editor works offline in browser         | All tools       | Done   |
 
 ### 2. Hidden information
 
