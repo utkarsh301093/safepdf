@@ -1,5 +1,7 @@
 // Loaded on every page: saves the site for offline use and says whether Wi-Fi can go off yet.
 
+import './analytics.js';
+
 const status = document.getElementById('wifi-status'); // not on the 404 page
 let isSaved = false;
 
