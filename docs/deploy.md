@@ -25,7 +25,7 @@ To deploy from a computer instead (Node.js 22 or newer), run `npm run build`, th
 
 ## Keep these off
 
-For `safepdf.dev`, leave Web Analytics, Rocket Loader and Zaraz off. They add scripts to the pages, which would make the privacy claims untrue. The security policy should block most of what they add, but don't rely on that.
+For `safepdf.dev`, leave Cloudflare Web Analytics, Rocket Loader and Zaraz off. They add scripts the privacy copy doesn't mention, and the security policy should block most of what they add, but don't rely on that. Google Analytics is added in the code instead (`src/js/analytics.js`). In its web stream settings, keep file downloads, form interactions and site search off, so file names never reach Google.
 
 ## After deploying
 

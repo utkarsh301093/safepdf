@@ -1,6 +1,6 @@
 # Safe PDF
 
-The Safe PDF tool to compress, merge, split and organize PDFs. Your files stay on your device: no uploads, no account, no tracking. It even works with your Wi-Fi off. The site is made for [safepdf.dev](https://safepdf.dev).
+The Safe PDF tool to compress, merge, split and organize PDFs. Your files stay on your device: no uploads, no account. It even works with your Wi-Fi off. The site is made for [safepdf.dev](https://safepdf.dev).
 
 Uploading your most sensitive documents to a random website is scary. You don't know what they might do with them. That's why, Safe PDF.
 
@@ -14,14 +14,14 @@ Most online PDF tools send your file to a server. Safe PDF doesn't have one: it'
 - **Organize** pages: reorder, rotate or delete them.
 - **Images to PDF** puts each photo on its own A4 page, without hidden details such as location.
 - **Works offline** after the first visit, and can be installed as an app.
-- No account, ads, cookies or analytics.
+- No account or ads. Google Analytics counts visits and never sees your files.
 
 ## Privacy
 
 - PDFs are read, changed and saved in browser memory. No code sends them anywhere.
-- Fonts and libraries are served from the site itself, so no other company sees your visit.
-- A [Content Security Policy](src/_headers) tells the browser to block connections to any other site.
-- The browser tests fail if a page makes a request to another site.
+- Fonts and libraries are served from the site itself. The only other company that sees your visit is Google, through Google Analytics, which counts page views. Download, form and search tracking are off, so file names never reach it.
+- A [Content Security Policy](src/_headers) tells the browser to block connections to any other site except Google Analytics.
+- The browser tests fail if a page makes a request to another site. Analytics loads only on safepdf.dev, so it never runs in the tests.
 
 The web host still sees ordinary requests for pages, including IP addresses, as it does for any website.
 

@@ -4,7 +4,7 @@ description: Two ways to find out if an online PDF tool sends your file to a ser
 topic: Is it safe
 tool: compress
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-30
 related: is-it-safe-to-upload-pdfs-online, is-ilovepdf-safe-for-sensitive-documents, why-is-my-pdf-so-large
 ---
 
@@ -55,7 +55,7 @@ A page could also hold on to your file and send it when you're back online. I've
 
 Load the [home page](/) and wait for the label that says it works with the Wi-Fi off. That appears once every file is saved in your browser. Then disconnect and use any of the five tools.
 
-In the network tab you'll see the page fetch its own files from safepdf.dev. You shouldn't see your PDF being sent. There's no server on the other end to receive it, and the [code is on GitHub](https://github.com/utkarsh301093/safepdf) if you'd like to look.
+In the network tab you'll see the page fetch its own files from safepdf.dev, plus a few small requests to Google Analytics, which counts visits. Those carry the page address, not your file. You shouldn't see your PDF being sent. There's no server on the other end to receive it, and the [code is on GitHub](https://github.com/utkarsh301093/safepdf) if you'd like to look.
 
 ## Common questions
 

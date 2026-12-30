@@ -12,7 +12,7 @@ Bug reports, fixes and new tools are welcome. For anything large, open an issue 
 ## Ground rules
 
 - Files must never leave the visitor's device.
-- No analytics, and no requests to other sites. Add libraries through npm and `scripts/build.mjs`, not a CDN.
+- Google Analytics (`src/js/analytics.js`) is the only outside script. Add no other analytics or requests to other sites. Add libraries through npm and `scripts/build.mjs`, not a CDN.
 - Everything must work offline, with a keyboard, and on a phone.
 - Keep text plain and accurate. If a tool loses something, such as selectable text, say so on the page.
 
