@@ -2889,3 +2889,359 @@ h2 {
     opacity: 1 !important;
   }
 }
+
+/* Figures for how-to-redact-a-pdf */
+
+.rd-hero text {
+  font:
+    600 20px 'Outfit',
+    Inter,
+    system-ui,
+    sans-serif;
+  fill: #1f1f33;
+}
+.rd-hero .cap {
+  font-size: 23px;
+  font-weight: 700;
+  opacity: 0;
+}
+.rd-hero .sm {
+  font-size: 15px;
+  font-weight: 500;
+  fill: #56555a;
+}
+.rd-hero .hd {
+  font-size: 17px;
+  font-weight: 700;
+  fill: #5a58e0;
+}
+.rd-hero .page {
+  fill: #fff;
+  stroke: #312e4b;
+  stroke-width: 3;
+}
+.rd-hero .bar {
+  fill: #cfcdfe;
+}
+.rd-hero .note {
+  fill: #fff;
+  stroke: #807fff;
+  stroke-width: 2.5;
+}
+.rd-hero .ntop {
+  fill: #807fff;
+}
+.rd-hero .nt {
+  font-size: 15px;
+  fill: #fff;
+}
+.rd-hero .num {
+  font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+  font-size: 20px;
+}
+.rd-hero .leak {
+  fill: #c75c4a;
+  font-weight: 700;
+}
+.rd-hero .box {
+  fill: #111;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: rdbox 12s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes rdbox {
+  0%,
+  4% {
+    transform: scaleX(0);
+  }
+  12%,
+  96% {
+    transform: scaleX(1);
+  }
+  99%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+.rd-hero .chip {
+  fill: #f0efff;
+  stroke: #5a58e0;
+  stroke-width: 2;
+}
+.rd-hero .ct {
+  font-size: 16px;
+  fill: #5a58e0;
+}
+.rd-hero .wire {
+  stroke: #807fff;
+  stroke-width: 3;
+  fill: none;
+  stroke-dasharray: 8 8;
+  animation: rdd 1.2s linear infinite;
+}
+@keyframes rdd {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.rd-hero .lime {
+  fill: #ccff00;
+}
+.rd-hero .s2 {
+  opacity: 0;
+  animation: rds2 12s infinite;
+}
+@keyframes rds2 {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  38%,
+  60% {
+    opacity: 1;
+  }
+  63%,
+  100% {
+    opacity: 0;
+  }
+}
+.rd-hero .s3 {
+  opacity: 0;
+  animation: rds3 12s infinite;
+}
+@keyframes rds3 {
+  0%,
+  64% {
+    opacity: 0;
+  }
+  67%,
+  95% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.rd-hero .under {
+  animation: rdu 12s infinite;
+}
+@keyframes rdu {
+  0%,
+  63% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  72%,
+  99% {
+    opacity: 0;
+    transform: translate(0, -46px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+.rd-hero .c1 {
+  animation: rdk1 12s infinite;
+}
+.rd-hero .c2 {
+  animation: rdk2 12s infinite;
+}
+.rd-hero .c3 {
+  animation: rdk3 12s infinite;
+}
+@keyframes rdk1 {
+  0%,
+  2% {
+    opacity: 0;
+  }
+  5%,
+  31% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rdk2 {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  37%,
+  60% {
+    opacity: 1;
+  }
+  63%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rdk3 {
+  0%,
+  63% {
+    opacity: 0;
+  }
+  66%,
+  95% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-hero * {
+    animation: none !important;
+  }
+  .rd-hero .s3,
+  .rd-hero .c3 {
+    opacity: 1;
+  }
+  .rd-hero .s2,
+  .rd-hero .c1,
+  .rd-hero .c2,
+  .rd-hero .under {
+    opacity: 0;
+  }
+}
+
+.rd-chk text {
+  font:
+    700 21px 'Outfit',
+    Inter,
+    system-ui,
+    sans-serif;
+  fill: #1f1f33;
+}
+.rd-chk .sm {
+  font-size: 15px;
+  font-weight: 500;
+  fill: #56555a;
+}
+.rd-chk .n {
+  font-size: 17px;
+  fill: #fff;
+}
+.rd-chk .card {
+  fill: #f0efff;
+  stroke: #807fff;
+  stroke-width: 2.5;
+}
+.rd-chk .dot {
+  fill: #5a58e0;
+}
+.rd-chk .wire {
+  stroke: #807fff;
+  stroke-width: 3;
+  fill: none;
+  stroke-dasharray: 8 8;
+  animation: rcd 1.2s linear infinite;
+}
+@keyframes rcd {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+.rd-chk .lime {
+  fill: #ccff00;
+}
+.rd-chk .k0 {
+  animation: rck0 10s infinite;
+}
+@keyframes rck0 {
+  0%,
+  6% {
+    opacity: 0.3;
+  }
+  10%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.rd-chk .k1 {
+  animation: rck1 10s infinite;
+}
+@keyframes rck1 {
+  0%,
+  22% {
+    opacity: 0.3;
+  }
+  26%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.rd-chk .k2 {
+  animation: rck2 10s infinite;
+}
+@keyframes rck2 {
+  0%,
+  38% {
+    opacity: 0.3;
+  }
+  42%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.rd-chk .k3 {
+  animation: rck3 10s infinite;
+}
+@keyframes rck3 {
+  0%,
+  54% {
+    opacity: 0.3;
+  }
+  58%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0.3;
+  }
+}
+.rd-chk .done {
+  animation: rcok 10s infinite;
+}
+@keyframes rcok {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  76%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.rd-chk .wire {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-chk * {
+    animation: none !important;
+  }
+  .rd-chk .done {
+    opacity: 1;
+  }
+}

@@ -14,7 +14,7 @@ mindmap
       PDFs and AI chatbots
     2 Hidden information
       What a PDF gives away ★
-      Redact a PDF properly
+      Redact a PDF properly ★
       Photo location in a PDF
       What a PDF password protects
     3 Smaller PDFs
@@ -70,7 +70,7 @@ Main page: `/blog/hidden-information-in-pdfs`.
 | Post                                    | Searches it answers                                             | Links to | Status |
 | --------------------------------------- | --------------------------------------------------------------- | -------- | ------ |
 | What a PDF gives away about you         | remove metadata from pdf, pdf metadata remover                  | Organize | Done   |
-| How to redact a PDF properly            | how to redact pdf for free, …on mac, …without adobe             | Images   | Next   |
+| How to redact a PDF properly            | how to redact pdf for free, …on mac, …without adobe             | Images   | Done   |
 | Does a photo's location end up in a PDF | remove location from photo, photo to pdf                        | Images   | Later  |
 | What a PDF password does and doesn't do | pdf password protect, how to send sensitive documents via email | None     | Later  |
 
